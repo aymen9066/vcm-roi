@@ -1,0 +1,8 @@
+item,ours,paper
+"FLOPs, YOLOv8n",8.9G,8.7G
+"FLOPs, proposed","0.46M (multiplications, by hand)",0.47M
+YOLOv8n single-core (ms),163 (×1),97 (×1)
+YOLOv8n multi-core (ms),59 (×2.8),53 (×2)
+"Proposed, 1 ROI (ms)",0.22 (×748),0.43 (×226)
+"Proposed, 5 ROIs (ms)",1.05 (×155),1.68 (×58)
+"Proposed, 10 ROIs (ms)",2.11 (×77),3.16 (×31)

@@ -1,0 +1,6 @@
+,fastest_to_slowest_ms
+yolo_1core_ms,23.521
+yolo_multi_ms,58.366
+tracker_1_ms,0.015
+tracker_5_ms,0.044
+tracker_10_ms,0.076
