@@ -21,7 +21,7 @@ L'énergie de chaque étape est mesurée au compteur RAPL du processeur, et comp
 | `partanen/configs/` | Réglages de chaque exécution (vidéos, QP, émetteurs, modèles), en YAML. |
 | `partanen/tests/` | Tests rapides (moins d'une minute). |
 | `partanen/kvazaar_mv_dump.patch` | Petit correctif qui fait écrire à Kvazaar ses vecteurs de mouvement (sans changer le flux). |
-| `partanen/tracker.py`, `train_eval.py`, `kvazaar_eval.py`, `well_known.py`, `paper_format.py`, `make_report.py`, `fetch_*.py` | Réplication du réseau de suivi de Partanen (entraînement, évaluation, comparaison avec son article). |
+| `partanen/tracker.py`, `train_eval.py`, `kvazaar_eval.py`, `well_known.py`, `paper_format.py`, `make_report.py`, `energy_bench.py` (avec `energy_meter.py` à la racine), `fetch_*.py` | Réplication du réseau de suivi de Partanen (entraînement, évaluation, comparaison avec son article). |
 | `partanen/clean_heads.py` | Fabrication des têtes de référence des vidéos Xiph (détections nettoyées). |
 | `colab/` | Code exécuté sur Google Colab (GPU) : têtes de référence, YOLOv8s, réentraînement du suiveur, modèles modifiés (ViT à jetons RoI). |
 | `data/xiph_well_known/heads/heads_clean.csv` | Têtes de référence des vidéos Xiph (boîtes par image). |
@@ -196,6 +196,43 @@ Valeurs communes à plusieurs fichiers :
 | `brut/` | | Fichiers bruts de la nuit, tels qu'écrits par le code (noms du code, voir « Noms dans le code et dans le rapport ») : `energy.csv`, `quality.csv`, `quality_fond16.csv`, `original.csv`, `vit_xiph.csv`, `vit_xiph_energy.csv` |
 
 `quality_maps/` : pour chaque vidéo, résolution et émetteur RoI (`yolo_k64_track_qpmap` = seuil 0,25, `yolo_k64_track_c05_qpmap` = seuil 0,05), la vidéo décodée au QP 37 avec la carte de qualité par-dessus (vert = blocs de 64×64 gardés à la qualité normale, boîte + marge ; rouge = fond dégradé ; en blanc, les boîtes de l'émetteur), et l'image qui contient le plus de boîtes (`.jpg`).
+
+## Réplication de Partanen et al. (EUSIPCO 2024)
+
+Avant la chaîne VCM, nous avons refait l'article de Partanen (réseau de suivi par vecteurs de mouvement) avec ses données publiques. Nos résultats de référence sont dans le dépôt (`results_partanen/1_supplied_vectors/` à `5_well_known/`, `figures/`) : une nouvelle exécution doit retrouver les mêmes chiffres de précision (vérifié sur une copie propre du dépôt : écart nul), seuls les temps de calcul changent d'une machine à l'autre.
+
+**Données.** Le jeu de données des auteurs (`https://ultravideo.fi/head_tracking_dataset.zip`, 27 Go, 85 vidéos a1 à a85 : a1–a47 entraînement, a48–a85 test). Il n'est pas nécessaire de tout télécharger : les scripts lisent l'archive à distance et n'en extraient que ce qu'il faut, dans `data/head_tracking/`.
+
+| Commande | Ce qu'elle fait | Durée, place |
+|---|---|---|
+| `.venv/bin/python partanen/fetch_dataset.py` | Vecteurs de mouvement (`motion/`) et boîtes (`detections/`) des 85 vidéos | 90 Mo téléchargés, 11,6 Go une fois extraits |
+| `.venv/bin/python partanen/fetch_video.py --hours 1` | Vidéos brutes de test (a48 d'abord), une par une jusqu'à la limite de temps ; seulement pour `kvazaar_eval.py` et `paper_format.py` | environ 0,9 Go par vidéo |
+
+Les vidéos Xiph de la figure 4(c, d) sont les mêmes que pour la chaîne VCM (voir « Installation »).
+
+**Étapes**, dans l'ordre, depuis la racine du dépôt :
+
+| Commande | Résultat | Comparer avec |
+|---|---|---|
+| `.venv/bin/python partanen/train_eval.py eval --seed 0` (puis `--seed 1`, `--seed 2`) | Suivi sur a48–a85 avec les vecteurs des auteurs, intervalles 32 à 256 : sans suivi, moyenne, réseau proposé (poids fournis) | `results_partanen/1_supplied_vectors/per_video_seed*.csv` |
+| `.venv/bin/python partanen/make_report.py` | Tableau de synthèse et comparaison avec la figure 4 du papier | `1_supplied_vectors/summary.csv`, `figures/fig4_comparison.png` |
+| `.venv/bin/python partanen/kvazaar_eval.py --qps 37` | Le même suivi avec les vecteurs de notre Kvazaar, sur les vidéos de test téléchargées | `2_kvazaar_vectors/per_video.csv` (nos 25 vidéos y sont listées) |
+| `.venv/bin/python partanen/paper_format.py` | Tableau II (temps de calcul), figures 4(a, b) et 5 au format du papier ; YOLOv8n COCO téléchargé automatiquement par Ultralytics | `4_paper_format/` (les temps dépendent de la machine) |
+| `.venv/bin/python partanen/clean_heads.py` puis `.venv/bin/python partanen/well_known.py` | Figure 4(c, d) : les 5 vidéos Xiph, à partir des détections de têtes fournies (`data/xiph_well_known/heads/heads_flip.csv`) | `5_well_known/fig4_cd.csv` |
+| `.venv/bin/python partanen/energy_bench.py all` | Temps et énergie RAPL de Kvazaar, du suiveur et de YOLOv8n sur a48 (mêmes droits RAPL que plus haut, machine calme, environ 25 min) | `3_energy/energy_a48.csv` |
+
+Pour réentraîner le réseau (moins de 3 minutes par graine sur le processeur) : `.venv/bin/python partanen/train_eval.py all --seed 0`. Attention, cela remplace `results_partanen/weights/tracker_seed0.pt` (`git checkout results_partanen/weights` pour revenir aux poids fournis) ; une autre graine (`--seed 7`) écrit un nouveau fichier.
+
+## Sources des données et des modèles
+
+| Élément | Source | Utilisé pour |
+|---|---|---|
+| Vidéos Xiph | `https://media.xiph.org/video/derf/y4m/` | Toute la chaîne VCM, figure 4(c, d) de Partanen |
+| Jeu de données de Partanen | `https://ultravideo.fi/head_tracking_dataset.zip` | Réplication de Partanen, réentraînement du suiveur (`colab/tracker_retrain.py`) |
+| Détecteurs de têtes YOLOv8n et YOLOv8m | Hugging Face `trysem/YOLOv8_head_detector` (fournis dans `tools/head_detector/`) | Émetteur et modèles de tâche |
+| SCUT-HEAD A et B | `https://github.com/HCIILAB/SCUT-HEAD-Dataset-Release` (liens Google Drive et Baidu des auteurs, usage de recherche) | Seulement l'entraînement de notre YOLOv8s (`colab/head_train.py`) ; le modèle obtenu est fourni (`tools/head_detector/yolo-head-small.onnx`), aucune mesure ne relit SCUT-HEAD |
+| HollywoodHeads | `https://www.di.ens.fr/willow/research/headdetection/` (serveur parfois lent) | Seulement les expériences Colab (YOLO qui lit la carte de QP, ViT à jetons RoI) ; les extraits de test encodés et les poids sont fournis (`data/hh_vit/`, `results_colab/`) |
+| YOLOS-Tiny | Hugging Face `hustvl/yolos-tiny`, téléchargé au premier chargement | Point de départ des ViT |
 
 ## Expériences sur Colab (`colab/`)
 
