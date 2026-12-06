@@ -1,0 +1,17 @@
+version,flux,tour,images_par_tour,duree_ms_par_image,puissance_repos_W,energie_brute_mJ_par_image,energie_nette_mJ_par_image,part_jetons_gardes
+vit_normal,uniforme QP 37,0,40,61.368,4.059,1071.408,822.301,1.0
+vit_jetons_roi,roi_seuil_0.25 QP 37,0,40,30.689,3.866,514.453,395.805,0.483
+vit_jetons_roi,roi_seuil_0.25 QP 37,1,40,30.088,3.888,501.502,384.51,0.483
+vit_normal,uniforme QP 37,1,40,61.763,3.891,1058.524,818.232,1.0
+vit_normal,uniforme QP 37,2,40,61.706,4.008,1056.034,808.689,1.0
+vit_jetons_roi,roi_seuil_0.25 QP 37,2,40,32.783,3.917,552.644,424.219,0.483
+vit_jetons_roi,roi_seuil_0.25 QP 37,3,40,31.287,3.88,521.752,400.351,0.483
+vit_normal,uniforme QP 37,3,40,61.643,3.851,1053.569,816.208,1.0
+vit_normal,uniforme QP 37,4,40,61.845,3.881,1057.022,816.998,1.0
+vit_jetons_roi,roi_seuil_0.25 QP 37,4,40,29.323,3.842,488.073,375.399,0.483
+vit_jetons_roi,roi_seuil_0.25 QP 37,5,40,31.25,3.884,523.737,402.354,0.483
+vit_normal,uniforme QP 37,5,40,61.563,3.842,1050.862,814.33,1.0
+vit_normal,uniforme QP 37,6,40,61.731,3.992,1062.775,816.356,1.0
+vit_jetons_roi,roi_seuil_0.25 QP 37,6,40,31.669,3.935,526.378,401.746,0.483
+vit_jetons_roi,roi_seuil_0.25 QP 37,7,40,32.048,3.888,536.867,412.265,0.483
+vit_normal,uniforme QP 37,7,40,61.523,3.874,1046.585,808.267,1.0

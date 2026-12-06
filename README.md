@@ -26,6 +26,8 @@ L'énergie de chaque étape est mesurée au compteur RAPL du processeur, et comp
 | `colab/` | Code exécuté sur Google Colab (GPU) : têtes de référence, YOLOv8s, réentraînement du suiveur, modèles modifiés (ViT à jetons RoI). |
 | `data/xiph_well_known/heads/heads_clean.csv` | Têtes de référence des vidéos Xiph (boîtes par image). |
 | `results_partanen/weights/` | Poids du réseau de suivi (3 graines) : `tracker_seed*` appris sur les vecteurs des auteurs, `tracker_kvz_allqp_seed*` réappris sur les vecteurs de notre Kvazaar (utilisés pour les résultats). |
+| `mesures/` | Résultats de la nuit 3 (ceux du rapport) en CSV lisibles, avec les données brutes dans `mesures/brut/` (voir « Résultats de la nuit 3 »). |
+| `quality_maps/` | Cartes de qualité au QP 37 : vidéo (`.mp4`) et une image (`.jpg`) par vidéo, résolution et émetteur. |
 
 ### Les briques de la chaîne (`partanen/vcm/`)
 
@@ -164,7 +166,36 @@ Toutes les figures sont écrites dans `<dossier daté>/night3/night3_figures/`.
 | `4_machine_to_machine`, `8_psnr_ssim` | 3.8 Machine à machine | `night3_figures.py` |
 | `6_vit_xiph`, `9_vit_energy_xiph` | 3.9 ViT | `night3_figures.py` (données : `vit_xiph.py`) |
 
-Les tableaux CSV lisibles (`data/`, avec un guide des colonnes) sont produits par `export_professor_data.py`.
+Les tableaux CSV lisibles (`mesures/`, colonnes décrites ci-dessous) sont produits par `export_professor_data.py`.
+
+## Résultats de la nuit 3 (`mesures/`, `quality_maps/`)
+
+Les mesures qui ont servi au rapport, pour les lire sans rien relancer. Elles viennent de la nuit du 30/11 au 01/12 (`results_partanen/6_vcm/20261130_225701/`, dossier non versionné) ; les vidéos Xiph sont coupées à 240 images, à 360p, 720p et 1080p.
+
+Valeurs communes à plusieurs fichiers :
+
+| Colonne | Valeurs |
+|---|---|
+| `methode` | `uniforme` (codage uniforme), `roi_seuil_0.25` (RoI, réglage de base), `roi_seuil_0.05` (détecteur de l'émetteur au seuil 0,05), `roi_fond_plus16` (fond à QP + 16 au lieu de + 12) |
+| `modele` | modèle de tâche au récepteur : `YOLOv8n`, `YOLOv8s`, `YOLOv8m` |
+| `K` | le modèle de tâche tourne une image sur K, le suivi remplit les autres (K = 1 : chaque image) |
+| `qp` | QP de base (27 à 47 pour la précision ; 32 et 37 pour l'énergie) |
+| `ic95_mJ` | demi-largeur de l'intervalle de confiance à 95 % sur les répétitions |
+
+| Fichier | Une ligne par | Contenu |
+|---|---|---|
+| `energie_par_etape.csv` | vidéo, émetteur, QP, étape (et modèle, K) | Énergie nette (repos soustrait) en mJ par image de chaque étape mesurée seule : `trouver_les_tetes`, `carte_de_qp`, `encodage`, `decodage`, `modele_de_tache`, `suivi_recepteur` ; 3 répétitions |
+| `energie_totale.csv` | vidéo, émetteur, QP, modèle, K | Énergie de la chaîne sans transmission : émetteur, décodage, modèle de tâche et suivi, total en mJ par image |
+| `precision.csv` | vidéo, émetteur, QP, modèle, K | Débit, mAP et mAP50 contre les têtes de référence ; fidélité aux détections sur la vidéo non compressée (mAP, F1, IoU) ; écart des caractéristiques internes du modèle, sur toute l'image et sur les têtes (%) |
+| `qualite_image.csv` | vidéo, émetteur, QP | Débit, part de l'image protégée, PSNR et SSIM sur l'image, les têtes et le fond |
+| `reference_video_non_compressee.csv` | vidéo, modèle | mAP de chaque modèle sur la vidéo non compressée (plafond) |
+| `suivi_recepteur_qp37.csv` | vidéo, émetteur, modèle, K, façon de remplir | mAP sur les 240 images à QP 37 selon la façon de remplir les images intermédiaires : `modele_sur_chaque_image`, `boites_immobiles`, `vecteur_moyen`, `suivi_partanen` |
+| `transmission_simulee.csv` | QP, résolution, émetteur RoI | Énergie émetteur + décodage des deux codages, kbit par image, coût par bit au-delà duquel la RoI est rentable (`seuil_rentabilite_nJ_par_bit`), écart total en % pour Wi-Fi 6, 5G mmWave, 5G bande basse, 4G LTE et LoRa |
+| `vit_precision.csv` | vidéo, émetteur, QP, version du ViT, têtes comptées | AP, AP50, rappel et précision du ViT normal (`vit_normal`) et du ViT à jetons RoI (`vit_jetons_roi`), sur toutes les têtes ou seulement celles dans la RoI ; part des jetons gardés |
+| `vit_energie.csv` | version, flux, tour de mesure | Durée, puissance de repos, énergie brute et nette du ViT en mJ par image (QP 37), part des jetons gardés |
+| `brut/` | | Fichiers bruts de la nuit, tels qu'écrits par le code (noms du code, voir « Noms dans le code et dans le rapport ») : `energy.csv`, `quality.csv`, `quality_fond16.csv`, `original.csv`, `vit_xiph.csv`, `vit_xiph_energy.csv` |
+
+`quality_maps/` : pour chaque vidéo, résolution et émetteur RoI (`yolo_k64_track_qpmap` = seuil 0,25, `yolo_k64_track_c05_qpmap` = seuil 0,05), la vidéo décodée au QP 37 avec la carte de qualité par-dessus (vert = blocs de 64×64 gardés à la qualité normale, boîte + marge ; rouge = fond dégradé ; en blanc, les boîtes de l'émetteur), et l'image qui contient le plus de boîtes (`.jpg`).
 
 ## Expériences sur Colab (`colab/`)
 
