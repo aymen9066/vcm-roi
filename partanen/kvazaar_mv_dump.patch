@@ -1,0 +1,48 @@
+diff --git a/src/encoder_state-bitstream.c b/src/encoder_state-bitstream.c
+index 370319b..a690bec 100644
+--- a/src/encoder_state-bitstream.c
++++ b/src/encoder_state-bitstream.c
+@@ -1047,6 +1047,35 @@ static void encoder_state_write_bitstream_children(encoder_state_t * const state
+   }
+ }
+ 
++// Patch VCM-ROI : écrit les vecteurs de chaque image si KVZ_MV_DUMP est défini (format du jeu de données de Partanen)
++static void dump_motion_vectors(const encoder_state_t * const state)
++{
++  static FILE *out = NULL;
++  static int disabled = 0;
++  if (disabled) return;
++  if (!out) {
++    const char *path = getenv("KVZ_MV_DUMP");
++    if (!path) { disabled = 1; return; }
++    out = fopen(path, "wb");
++  }
++  const int32_t width = state->encoder_control->in.width / 8, height = state->encoder_control->in.height / 8;
++  const int32_t header[3] = { state->frame->poc, width, height };
++  fwrite(header, sizeof(int32_t), 3, out);
++  for (int32_t y = 0; y < height; y++) {
++    for (int32_t x = 0; x < width; x++) {
++      const cu_info_t *cu = kvz_cu_array_at_const(state->tile->frame->cu_array, x * 8, y * 8);
++      int32_t block[3] = { cu->type, 0, 0 };
++      if (cu->type == CU_INTER) {
++        const int list = (cu->inter.mv_dir & 1) ? 0 : 1;
++        block[1] = cu->inter.mv[list][0];
++        block[2] = cu->inter.mv[list][1];
++      }
++      fwrite(block, sizeof(int32_t), 3, out);
++    }
++  }
++  fflush(out);
++}
++
+ static void encoder_state_write_bitstream_main(encoder_state_t * const state)
+ {
+   const encoder_control_t * const encoder = state->encoder_control;
+@@ -1093,6 +1122,7 @@ static void encoder_state_write_bitstream_main(encoder_state_t * const state)
+     kvz_bitstream_add_rbsp_trailing_bits(stream);
+   }
+ 
++  dump_motion_vectors(state);
+   encoder_state_write_bitstream_children(state);
+ 
+   if (state->encoder_control->cfg.hash != KVZ_HASH_NONE) {

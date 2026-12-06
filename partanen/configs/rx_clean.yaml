@@ -1,0 +1,20 @@
+# Fichier : partanen/configs/rx_clean.yaml
+# Mesure des coûts unitaires du récepteur (YOLOv8n/s/m, INT8, entrée 320, suivi, boucles complètes mesurées d'un bloc),
+# lancée par partanen/scripts/run_rx_clean.sh, turbo coupé. Sert à vérifier la somme des étapes du rapport (section 2.2).
+sequences: [vidyo4_720p, KristenAndSara_720p]
+frames: 64
+evaluate_every: 8
+qps: [37]
+task_models: [head_n, head_s, head_m]
+tracker_weights: kvz_allqp
+receiver_energy:
+  sequences: [vidyo4_720p, KristenAndSara_720p]
+  window: 64
+  qp: 37
+  batch_frames: 16
+  models: [head_n, head_s, head_m, head_n_int8, head_s_int8, head_m_int8, head_s_320]
+  loop_models: [head_s, head_m, head_m_int8]
+  repeats: 3
+  rest_s: 3
+methods:
+  - {name: uniform, roi: {type: none}, allocator: {type: none}}

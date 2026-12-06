@@ -1,0 +1,16 @@
+# Essai rapide de night3_bg.yaml
+# Fichier : partanen/configs/night3_bg_smoke.yaml
+# Complément de night3 (passe de précision seulement, ~15 min) : fond à QP de base + 16 au lieu de + 12, même émetteur.
+# Question machine à machine : le fond à + 12 coûte-t-il encore des bits pour rien ? (écart des caractéristiques par
+# zone, fidélité, mAP, débit). L'énergie de l'émetteur ne dépend pas de ce décalage.
+sequences: [vidyo4_360p]
+frames: 32
+evaluate_every: 8
+evaluate_offset: 4
+qps: [37, 42]
+task_models: [head_n, head_s, head_m]
+tracker_weights: kvz_allqp
+cross: {light: head_n, heavy: head_m}
+frame_dump: true
+methods:
+  - {name: yolo_k64_track_bg16_qpmap, roi: {type: tracked, interval: 64}, allocator: {type: qp_map, background_delta: 16}}

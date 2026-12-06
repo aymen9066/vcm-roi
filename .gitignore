@@ -1,0 +1,8 @@
+# Environnement et fichiers produits (les modèles, Kvazaar et les poids sont dans le dépôt)
+.venv/
+__pycache__/
+*.pyc
+results_partanen/6_vcm/
+data/xiph_well_known/*.y4m
+data/xiph_well_known/clips/
+data/head_tracking/

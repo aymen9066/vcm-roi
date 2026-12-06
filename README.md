@@ -1,0 +1,178 @@
+# VCM-ROI : codage vidéo pour machines par régions d'intérêt, consommation d'énergie de bout en bout
+
+Code du projet.
+
+La chaîne reprend celle de Partanen et al. (*Motion-Vector-Driven Lightweight ROI Tracking for Real-Time Saliency-Guided Video Encoding*) :
+
+1. **Émetteur, trouver les têtes :** un détecteur YOLOv8n une image sur 64, et entre deux détections, le réseau de suivi de Partanen déplace les boîtes avec les vecteurs de mouvement de l'encodeur.
+2. **Carte de QP :** QP de base sur les blocs de 64×64 qui touchent une tête, QP + 12 ailleurs.
+3. **Encodage :** Kvazaar (HEVC).
+4. **Décodage :** FFmpeg.
+5. **Modèle de tâche :** détecteur de têtes YOLOv8n, s ou m, sur chaque image ou une image sur K.
+
+L'énergie de chaque étape est mesurée au compteur RAPL du processeur, et comparée au même pipeline sans RoI (codage uniforme).
+
+## Organisation
+
+| Dossier ou fichier | Contenu |
+|---|---|
+| `partanen/vcm/` | **La chaîne**, une brique par fichier (voir ci-dessous). C'est le cœur du code. |
+| `partanen/scripts/` | Lancement de la nuit de mesures, tableaux, figures, export des données. |
+| `partanen/configs/` | Réglages de chaque exécution (vidéos, QP, émetteurs, modèles), en YAML. |
+| `partanen/tests/` | Tests rapides (moins d'une minute). |
+| `partanen/kvazaar_mv_dump.patch` | Petit correctif qui fait écrire à Kvazaar ses vecteurs de mouvement (sans changer le flux). |
+| `partanen/tracker.py`, `train_eval.py`, `kvazaar_eval.py`, `well_known.py`, `paper_format.py`, `make_report.py`, `fetch_*.py` | Réplication du réseau de suivi de Partanen (entraînement, évaluation, comparaison avec son article). |
+| `partanen/clean_heads.py` | Fabrication des têtes de référence des vidéos Xiph (détections nettoyées). |
+| `colab/` | Code exécuté sur Google Colab (GPU) : têtes de référence, YOLOv8s, réentraînement du suiveur, modèles modifiés (ViT à jetons RoI). |
+| `data/xiph_well_known/heads/heads_clean.csv` | Têtes de référence des vidéos Xiph (boîtes par image). |
+| `results_partanen/weights/` | Poids du réseau de suivi (3 graines) : `tracker_seed*` appris sur les vecteurs des auteurs, `tracker_kvz_allqp_seed*` réappris sur les vecteurs de notre Kvazaar (utilisés pour les résultats). |
+
+### Les briques de la chaîne (`partanen/vcm/`)
+
+| Fichier | Rôle |
+|---|---|
+| `data.py` | Vidéos Xiph à 360p, 720p et 1080p ; lecture des têtes de référence. |
+| `roi.py` | Émetteur : détecteur périodique, et détecteur + suivi de Partanen en boucle fermée. |
+| `tracking.py` | Réseau de suivi de Partanen appliqué à une vidéo (lecture des vecteurs, déplacement des boîtes). |
+| `allocation.py` | Carte de QP par bloc de 64×64. |
+| `encoder.py` | Encodage Kvazaar (y compris en boucle fermée) et décodage FFmpeg. |
+| `task.py` | Détecteurs de têtes (OpenVINO) et calcul du mAP (pycocotools). |
+| `receiver.py` | Récepteur qui ne lance le modèle de tâche qu'une image sur K. |
+| `quality.py`, `fidelity.py`, `metrics.py` | PSNR/SSIM, mesures machine à machine, BD-rate. |
+| `measure.py` | Compteur RAPL, puissance de repos, repos entre les étapes. |
+| `experiment.py` | Les deux passes : précision (tous les QP) et énergie (étapes mesurées une à une). |
+| `paths.py` | Emplacements des fichiers et des modèles. |
+
+Chaque fichier commence par un en-tête qui dit ce qu'il fait et pourquoi ; les commentaires sont en français.
+
+## Noms dans le code et dans le rapport
+
+| Dans le code | Dans le rapport |
+|---|---|
+| `uniform` | codage uniforme |
+| `yolo_k64_track_qpmap` | RoI, seuil 0,25 (réglage de base) |
+| `yolo_k64_track_c05_qpmap` | RoI, seuil 0,05 |
+| `yolo_k64_track_bg16_qpmap` | RoI, fond à + 16 |
+| `head_n`, `head_s`, `head_m` | YOLOv8n, YOLOv8s, YOLOv8m |
+| `rx8`, `rx16` | K = 8, K = 16 (modèle de tâche une image sur K) |
+| `roi`, `alloc`, `enc`, `dec`, `task`, `track` | trouver les têtes, carte de QP, encodage, décodage, modèle de tâche, suivi au récepteur |
+| `V_full`, `V_drop`, `V_mix` | ViT normal, ViT à jetons RoI, ViT à jetons RoI + fond grossier |
+
+## Installation
+
+Testé sous Arch Linux, processeur Intel Core i5-1135G7, Python 3.14. Toutes les commandes se lancent depuis la racine du dépôt.
+
+```bash
+python -m venv .venv
+```
+
+```bash
+.venv/bin/pip install -r requirements.txt
+```
+
+FFmpeg doit être installé (`ffmpeg` dans le PATH).
+
+### Fichiers fournis avec le code
+
+Les modèles et le binaire de Kvazaar sont dans le dépôt, déjà à leur place (le plus gros, `yolo-head-medium.onnx`, fait 99 Mo). `partanen/vcm/paths.py` les cherche relativement à la racine : il n'y a rien à configurer.
+
+| Emplacement | Contenu | Taille |
+|---|---|---|
+| `tools/kvazaar_install/bin/kvazaar` | Kvazaar 2.3.2 avec le correctif des vecteurs, compilé pour Linux x86-64 (dépend seulement de la bibliothèque C) | 3 Mo |
+| `tools/head_detector/` | Détecteurs de têtes : `yolo-head-nano.onnx` (émetteur et tâche), `yolo-head-small.onnx`, `yolo-head-medium.onnx` ; variantes `int8/`, `yolo-head-small-320.onnx`, `yolo-head-small-160.onnx` ; poids PyTorch de YOLOv8s (`yolo-head-small.pt`) | 300 Mo |
+| `results_colab/vit_20261122/weights/` | Les trois ViT (`V_full`, `V_drop`, `V_mix`), avec `eval_all.csv` (leur précision sur Colab) et `laptop_energy/` (leur énergie sur le portable) | 75 Mo |
+| `results_colab/qp_yolo_20261121/runs/B_uniform_*_s0/` | YOLOv8n affiné sur HollywoodHeads (640 et 320), référence CNN de la mesure d'énergie du ViT | 12 Mo |
+| `data/hh_vit/npz/` | Extraits de test HollywoodHeads encodés (flux et cartes de QP), pour la mesure d'énergie du ViT | 7 Mo |
+
+Le ViT part du modèle public `hustvl/yolos-tiny`, que la bibliothèque `transformers` télécharge une fois depuis Hugging Face au premier chargement (connexion internet nécessaire la première fois).
+
+**Kvazaar 2.3.2 avec le correctif des vecteurs** (seulement si le binaire fourni ne tourne pas sur votre machine, par exemple avec une bibliothèque C plus ancienne) :
+
+```bash
+git clone --depth 1 --branch v2.3.2 https://github.com/ultravideo/kvazaar.git tools/kvazaar
+```
+
+```bash
+git -C tools/kvazaar apply ../../partanen/kvazaar_mv_dump.patch
+```
+
+```bash
+cd tools/kvazaar && ./autogen.sh && ./configure --prefix=$PWD/../kvazaar_install --disable-shared && make -j4 && make install
+```
+
+**Vidéos Xiph** (`Johnny_1280x720_60.y4m`, `KristenAndSara_1280x720_60.y4m`, `vidyo1_720p_60fps.y4m`, `vidyo3_720p_60fps.y4m`, `vidyo4_720p_60fps.y4m`), à placer dans `data/xiph_well_known/`. Elles se téléchargent depuis la collection de tests de Xiph (`https://media.xiph.org/video/derf/y4m/`). Le code coupe lui-même les 240 premières images et fabrique les versions 360p et 1080p.
+
+**Origine des détecteurs** (déjà fournis, voir le tableau ci-dessus) : `yolo-head-nano.onnx` et `yolo-head-medium.onnx` sont des modèles publics (dépôt Hugging Face `trysem/YOLOv8_head_detector`) ; `yolo-head-small.onnx` est notre YOLOv8s entraîné sur SCUT-HEAD (`colab/head_train.py`) ; les variantes INT8 et à entrée réduite se refabriquent avec `partanen/scripts/prepare_models.py`.
+
+## Vérifier l'installation
+
+```bash
+.venv/bin/python partanen/tests/test_vcm.py
+```
+
+```bash
+.venv/bin/python partanen/tests/test_tracker.py
+```
+
+Le premier test couvre la carte de QP, l'encodage et le décodage, PSNR/SSIM, les mesures machine à machine, le décodage YOLO et le suivi ; il se termine par une série de lignes `OK`.
+
+## Refaire les mesures du rapport
+
+La mesure d'énergie lit le compteur RAPL et demande une machine calme. Avant chaque lancement (les droits reviennent à chaque redémarrage) :
+
+```bash
+sudo chmod -R a+r /sys/class/powercap/intel-rapl*
+```
+
+```bash
+echo 1 | sudo tee /sys/devices/system/cpu/intel_pstate/no_turbo
+```
+
+Chargeur branché, applications fermées, de préférence dans une console texte sans bureau. Essai rapide (une vidéo 360p de 32 images, environ 10 minutes) :
+
+```bash
+CONFIG=night3_smoke partanen/scripts/run_night3.sh
+```
+
+Nuit complète (environ 6 heures sur notre pc) :
+
+```bash
+partanen/scripts/run_night3.sh
+```
+
+Le script vérifie d'abord les conditions (compteur lisible, turbo coupé, secteur, mémoire, disque), puis enchaîne les étapes numérotées en expliquant chacune dans le terminal et dans `run.log`. Tout est écrit dans un dossier daté `results_partanen/6_vcm/<date_heure>/`, jamais réécrit. Une étape en échec n'arrête pas les suivantes.
+
+Mesure séparée des coûts du récepteur et du ViT sur le portable (environ 45 minutes) :
+
+```bash
+partanen/scripts/run_rx_clean.sh
+```
+
+## D'où vient chaque figure du rapport
+
+Toutes les figures sont écrites dans `<dossier daté>/night3/night3_figures/`.
+
+| Figure (nom du fichier) | Section du rapport | Script |
+|---|---|---|
+| `1_map_vs_bitrate` | 3.1 Débit et précision | `night3_figures.py` |
+| `11_sender_energy` | 3.2 Énergie de l'émetteur | `night3_extra_figures.py` |
+| `10_total_energy_qp37_1080p`, `10_total_energy_pair_roi32_uni37_1080p`, `10_total_energy_qp37` | 3.3 Énergie totale | `night3_total_energy.py` |
+| `13_models_equal_bitrate` | 3.4 Même bande passante | `night3_extra_figures.py` |
+| `transmission_qp32` | 3.5 Transmission (simulée) | `transmission_model.py` |
+| `12_trackers_qp37` | 3.6.1 Remplir les images intermédiaires | `night3_extra_figures.py` |
+| `7_receiver_one_in_k` | 3.6.2 Une image sur K | `night3_figures.py` |
+| `4_machine_to_machine`, `8_psnr_ssim` | 3.8 Machine à machine | `night3_figures.py` |
+| `6_vit_xiph`, `9_vit_energy_xiph` | 3.9 ViT | `night3_figures.py` (données : `vit_xiph.py`) |
+
+Les tableaux CSV lisibles (`data/`, avec un guide des colonnes) sont produits par `export_professor_data.py`.
+
+## Expériences sur Colab (`colab/`)
+
+Le carnet `colab/vcm_roi_experiments.ipynb` enchaîne, dans l'ordre : la préparation de la machine (Kvazaar au même commit que le portable, contrôle que Colab produit les mêmes flux), le téléchargement de HollywoodHeads, le test du YOLO qui lit la carte de QP (`vcm_qp_*.py`), puis le test du ViT à jetons RoI (`vcm_vit_*.py`). Ces scripts lisent et écrivent sur Google Drive (chemins `/content/drive/MyDrive/...` en tête de chaque fichier) ; ils sont faits pour tourner dans ce carnet. L'énergie du ViT, elle, se mesure sur le portable : `colab/vcm_vit_energy.py`.
+
+Autres scripts Colab : `head_detect.py` (têtes de référence des vidéos Xiph avec YOLOv8m), `head_train.py` (entraînement de YOLOv8s sur SCUT-HEAD), `tracker_retrain.py` (réseau de suivi réappris sur les vecteurs de notre Kvazaar, vidéos a1 à a47 du jeu de données de Partanen).
+
+## Limites connues du code
+
+- L'énergie est celle du boîtier du processeur (RAPL) sur une seule machine ; la mémoire et le disque ne sont pas comptés.
+- Les vecteurs de mouvement du récepteur sont lus dans le fichier écrit par l'encodeur : FFmpeg ne les exporte pas pour le HEVC. Ce sont les mêmes que ceux qu'un décodeur reconstruit en lisant le flux.

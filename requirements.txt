@@ -1,0 +1,15 @@
+# Versions utilisées pour les mesures du rapport (Python 3.14)
+numpy==2.4.6
+pandas==3.0.6
+scipy==1.18.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+opencv-python==5.0.0.93
+openvino==2026.4.1
+pycocotools==2.0.11
+torch==2.14.1
+torchvision==0.29.1
+transformers==5.24.0
+ultralytics==8.4.183
+nncf==3.4.0
+onnxruntime==1.32.0

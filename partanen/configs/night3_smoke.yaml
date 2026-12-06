@@ -1,0 +1,47 @@
+# Essai rapide de night3.yaml
+# Fichier : partanen/configs/night3_smoke.yaml
+# Run 3, nuit finale (2026-11-22), tête seulement : bilan complet émetteur + flux + récepteur sur les vidéos Xiph,
+# turbo coupé. Trois émetteurs : uniforme, Partanen K = 64 au seuil d'usage (0,25), et le même au seuil 0,05
+# (diagnostic HollywoodHeads du 22/11 : l'émetteur rate surtout des têtes à sa propre détection, pas au suivi ;
+# 0,05 donne +8 points de rappel pour ~25 % de RoI en plus).
+# Comparaison uniforme / RoI au même QP ET à débit égal : balayage complet de QP pour les deux.
+# Machine à machine (niveaux 1 à 3) agrégé dans quality.csv ET image par image dans frames/ (quality_job).
+sequences: [vidyo4_360p]
+frames: 32
+evaluate_every: 8
+evaluate_offset: 4       # images évaluées hors des images clés du suivi récepteur (sinon le récepteur vient de détecter sur ces images et le suivi paraît parfait)
+qps: [37, 42]
+task_models: [head_n, head_s, head_m]
+tracker_weights: kvz_allqp
+cross: {light: head_n, heavy: head_m}
+frame_dump: true         # données machine à machine image par image (frames/*.npz)
+
+energy:
+  qps: [32, 37]          # deux points d'énergie : 32 (débit courant d'un appel vidéo) et 37 (QP du papier)
+  repeats: 1
+  batch_frames: 16
+  rest_s: 3              # turbo coupé
+  skip_methods: []
+
+receiver_tracking:       # tâche une image sur K au récepteur, sur les trois émetteurs (gain générique, lu des deux côtés)
+  methods: [uniform, yolo_k64_track_qpmap, yolo_k64_track_c05_qpmap]
+  intervals: [8, 16]
+  energy_frames: 32
+
+collect:                 # toutes les images, pour simuler une relance adaptative de la tâche (signal sans référence)
+  senders: [uniform, yolo_k64_track_qpmap, yolo_k64_track_c05_qpmap]
+  qps: [37]
+  qps_all_models: []
+  models: [head_n, head_s, head_m]
+  models_main: [head_n, head_s, head_m]
+  keep_streams: true
+  sender_scores: true    # détections de l'émetteur avec score (seuil 0,01) sur ses images clés
+
+vit:
+  qps: [37, 42]
+  methods: [uniform, yolo_k64_track_qpmap, yolo_k64_track_c05_qpmap]
+
+methods:
+  - {name: uniform, roi: {type: none}, allocator: {type: none}}
+  - {name: yolo_k64_track_qpmap, roi: {type: tracked, interval: 64}, allocator: {type: qp_map}}
+  - {name: yolo_k64_track_c05_qpmap, roi: {type: tracked, interval: 64, confidence: 0.05}, allocator: {type: qp_map}}
