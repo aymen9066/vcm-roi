@@ -12,6 +12,8 @@ La chaîne reprend celle de Partanen et al. (*Motion-Vector-Driven Lightweight R
 
 L'énergie de chaque étape est mesurée au compteur RAPL du processeur, et comparée au même pipeline sans RoI (codage uniforme).
 
+Les données utilisées (fichiers exacts, partitions, versions, empreintes SHA-256) sont décrites dans [`MANIFEST.md`](MANIFEST.md).
+
 ## Organisation
 
 | Dossier ou fichier | Contenu |
