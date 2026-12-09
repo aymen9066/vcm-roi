@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 5408.63it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6037.23it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6235.41it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 3850.70it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+rho07_bb5e-5 départ : V_full + prédicteurs neufs, taux prédicteur 5.00e-04, dos 5.00e-05, gel 0 époques, ratio 2.0, cibles [0.7, 0.49, 0.343]
+D_rho07 epoch 1/4 loss 0.896 det 0.677 ratio 0.0574 kl 0.028/0.180 kept [np.float64(0.772), np.float64(0.633), np.float64(0.503)] 489s val (np.float64(28.6), np.float64(65.4)) best
+D_rho07 epoch 2/4 loss 0.524 det 0.423 ratio 0.0174 kl 0.018/0.115 kept [np.float64(0.814), np.float64(0.601), np.float64(0.466)] 483s val (np.float64(29.2), np.float64(66.8)) best
+D_rho07 epoch 3/4 loss 0.450 det 0.369 ratio 0.0121 kl 0.014/0.099 kept [np.float64(0.791), np.float64(0.592), np.float64(0.445)] 483s val (np.float64(29.8), np.float64(65.4)) best
+D_rho07 epoch 4/4 loss 0.409 det 0.333 ratio 0.0129 kl 0.012/0.088 kept [np.float64(0.792), np.float64(0.596), np.float64(0.456)] 543s val (np.float64(30.7), np.float64(66.7)) best

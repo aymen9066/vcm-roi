@@ -1,0 +1,10 @@
+D_match epoch 1/10 loss 1.187 det 0.720 ratio 0.1698 kl 0.033/0.223 kept [0.942, 0.527, 0.474] 517s
+D_match epoch 2/10 loss 0.809 det 0.505 ratio 0.1026 kl 0.023/0.175 kept [0.835, 0.527, 0.391] 514s val (np.float64(15.6), np.float64(45.9)) best
+D_match epoch 3/10 loss 0.733 det 0.467 ratio 0.0833 kl 0.021/0.178 kept [0.768, 0.498, 0.398] 514s
+D_match epoch 4/10 loss 0.677 det 0.442 ratio 0.0680 kl 0.020/0.177 kept [0.783, 0.512, 0.387] 514s val (np.float64(22.4), np.float64(56.2)) best
+D_match epoch 5/10 loss 0.624 det 0.406 ratio 0.0618 kl 0.020/0.170 kept [0.756, 0.48, 0.332] 514s
+D_match epoch 6/10 loss 0.588 det 0.378 ratio 0.0601 kl 0.018/0.162 kept [0.774, 0.459, 0.349] 514s val (np.float64(22.9), np.float64(57.1)) best
+D_match epoch 7/10 loss 0.563 det 0.358 ratio 0.0584 kl 0.017/0.159 kept [0.781, 0.451, 0.337] 514s
+D_match epoch 8/10 loss 0.539 det 0.340 ratio 0.0566 kl 0.017/0.155 kept [0.743, 0.455, 0.332] 514s val (np.float64(24.0), np.float64(60.1)) best
+D_match epoch 9/10 loss 0.523 det 0.327 ratio 0.0563 kl 0.016/0.151 kept [0.766, 0.473, 0.327] 514s
+D_match epoch 10/10 loss 0.515 det 0.318 ratio 0.0574 kl 0.016/0.149 kept [0.754, 0.464, 0.331] 514s val (np.float64(24.0), np.float64(60.7))

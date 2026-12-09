@@ -1,0 +1,64 @@
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 5050.90it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6495.07it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6382.46it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6755.09it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+D_match départ : V_full + prédicteurs neufs, taux prédicteur 3.13e-04, dos 3.13e-06, gel 5 époques, ratio 5.0, cibles [0.5, 0.25, 0.125]
+D_match epoch 1/30 GELÉ loss 1.442 det 0.890 ratio 0.0817 kl 0.033/0.255 kept [np.float64(0.757), np.float64(0.503), np.float64(0.359)] 551s val (np.float64(9.1), np.float64(31.2)) best
+D_match epoch 2/30 GELÉ loss 1.165 det 0.685 ratio 0.0746 kl 0.022/0.192 kept [np.float64(0.783), np.float64(0.518), np.float64(0.373)] 549s val (np.float64(9.1), np.float64(31.1))
+D_match epoch 3/30 GELÉ loss 1.139 det 0.675 ratio 0.0716 kl 0.021/0.191 kept [np.float64(0.783), np.float64(0.513), np.float64(0.363)] 567s val (np.float64(11.0), np.float64(34.0)) best
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 4396.70it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6537.43it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 5744.09it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6189.40it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+reprise après l'époque 3
+D_match epoch 4/15 GELÉ loss 1.108 det 0.669 ratio 0.0663 kl 0.021/0.194 kept [np.float64(0.764), np.float64(0.509), np.float64(0.359)] 553s val (np.float64(10.6), np.float64(33.9))
+D_match epoch 5/15 GELÉ loss 1.094 det 0.661 ratio 0.0650 kl 0.022/0.196 kept [np.float64(0.762), np.float64(0.505), np.float64(0.357)] 548s val (np.float64(13.5), np.float64(39.4)) best
+D_match décision : écart de ratio 0.262 > 0,05 à la fin du gel : gel prolongé d'une époque
+D_match epoch 6/15 GELÉ loss 1.082 det 0.659 ratio 0.0627 kl 0.021/0.199 kept [np.float64(0.765), np.float64(0.496), np.float64(0.352)] 547s val (np.float64(12.6), np.float64(37.8))
+D_match décision : écart de ratio 0.265 > 0,05 à la fin du gel : gel prolongé d'une époque
+D_match epoch 7/15 GELÉ loss 1.074 det 0.658 ratio 0.0607 kl 0.022/0.203 kept [np.float64(0.763), np.float64(0.493), np.float64(0.344)] 530s val (np.float64(12.9), np.float64(39.0))
+D_match epoch 8/15 loss 0.924 det 0.531 ratio 0.0577 kl 0.019/0.188 kept [np.float64(0.759), np.float64(0.478), np.float64(0.344)] 558s val (np.float64(17.0), np.float64(49.4)) best
+D_match epoch 9/15 loss 0.854 det 0.502 ratio 0.0501 kl 0.017/0.187 kept [np.float64(0.738), np.float64(0.46), np.float64(0.334)] 570s val (np.float64(17.1), np.float64(49.7))
+D_match epoch 10/15 loss 0.827 det 0.490 ratio 0.0470 kl 0.017/0.186 kept [np.float64(0.736), np.float64(0.447), np.float64(0.328)] 581s val (np.float64(17.8), np.float64(50.4)) best
+D_match epoch 11/15 loss 0.810 det 0.484 ratio 0.0448 kl 0.017/0.187 kept [np.float64(0.736), np.float64(0.441), np.float64(0.317)] 583s val (np.float64(17.8), np.float64(51.9))
+D_match epoch 12/15 loss 0.798 det 0.478 ratio 0.0438 kl 0.016/0.185 kept [np.float64(0.73), np.float64(0.441), np.float64(0.316)] 580s val (np.float64(18.1), np.float64(51.7)) best
+D_match epoch 13/15 loss 0.788 det 0.477 ratio 0.0420 kl 0.016/0.186 kept [np.float64(0.723), np.float64(0.442), np.float64(0.31)] 581s val (np.float64(17.7), np.float64(51.2))
+D_match epoch 14/15 loss 0.788 det 0.475 ratio 0.0426 kl 0.015/0.184 kept [np.float64(0.724), np.float64(0.443), np.float64(0.313)] 582s val (np.float64(17.7), np.float64(51.0))
+D_match epoch 15/15 loss 0.792 det 0.471 ratio 0.0446 kl 0.015/0.181 kept [np.float64(0.731), np.float64(0.449), np.float64(0.315)] 582s val (np.float64(17.8), np.float64(51.3))
+D_match décision : pas de progrès de plus de 0.2 AP depuis 3 époques : arrêt, meilleur AP 18.1

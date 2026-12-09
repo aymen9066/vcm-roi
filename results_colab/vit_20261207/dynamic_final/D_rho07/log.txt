@@ -1,0 +1,11 @@
+D_rho07 départ : V_full + prédicteurs neufs, taux prédicteur 1.00e-03, dos 1.00e-04, gel 0 époques, ratio 2.0, cibles [0.7, 0.49, 0.343]
+D_rho07 epoch 1/10 loss 0.855 det 0.646 ratio 0.0475 kl 0.034/0.193 kept [np.float64(0.787), np.float64(0.625), np.float64(0.511)] 509s val (np.float64(26.2), np.float64(61.7)) best
+D_rho07 epoch 2/10 loss 0.705 det 0.558 ratio 0.0120 kl 0.039/0.209 kept [np.float64(0.79), np.float64(0.576), np.float64(0.44)] 499s val (np.float64(28.9), np.float64(65.8)) best
+D_rho07 epoch 3/10 loss 0.641 det 0.503 ratio 0.0097 kl 0.031/0.206 kept [np.float64(0.795), np.float64(0.567), np.float64(0.421)] 483s val (np.float64(28.6), np.float64(66.1))
+D_rho07 epoch 4/10 loss 0.578 det 0.453 ratio 0.0072 kl 0.026/0.194 kept [np.float64(0.786), np.float64(0.541), np.float64(0.407)] 483s val (np.float64(29.9), np.float64(68.9)) best
+D_rho07 epoch 5/10 loss 0.523 det 0.407 ratio 0.0068 kl 0.025/0.180 kept [np.float64(0.776), np.float64(0.54), np.float64(0.415)] 483s val (np.float64(31.6), np.float64(69.3)) best
+D_rho07 epoch 6/10 loss 0.468 det 0.364 ratio 0.0058 kl 0.023/0.162 kept [np.float64(0.771), np.float64(0.531), np.float64(0.423)] 483s val (np.float64(34.3), np.float64(71.4)) best
+D_rho07 epoch 7/10 loss 0.421 det 0.325 ratio 0.0056 kl 0.023/0.148 kept [np.float64(0.774), np.float64(0.543), np.float64(0.412)] 483s val (np.float64(35.1), np.float64(72.0)) best
+D_rho07 epoch 8/10 loss 0.383 det 0.295 ratio 0.0044 kl 0.021/0.139 kept [np.float64(0.764), np.float64(0.543), np.float64(0.399)] 483s val (np.float64(36.4), np.float64(72.4)) best
+D_rho07 epoch 9/10 loss 0.362 det 0.276 ratio 0.0046 kl 0.020/0.134 kept [np.float64(0.771), np.float64(0.54), np.float64(0.401)] 483s val (np.float64(35.7), np.float64(71.9))
+D_rho07 epoch 10/10 loss 0.350 det 0.264 ratio 0.0048 kl 0.020/0.132 kept [np.float64(0.778), np.float64(0.537), np.float64(0.403)] 482s val (np.float64(35.6), np.float64(72.0))

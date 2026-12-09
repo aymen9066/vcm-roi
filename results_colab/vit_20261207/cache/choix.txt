@@ -1,0 +1,1 @@
+V_drop validation : RoI 41.3, toutes 35.0, 5.71 GFLOPs | choisi tau 8.0, R 16.0 : RoI 41.1, toutes 34.8, 2.88 GFLOPs

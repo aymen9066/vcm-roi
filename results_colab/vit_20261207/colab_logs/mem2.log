@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 4632.58it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6661.43it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+V_memB_lr1e-5 départ V_full, masque B, val avant entraînement (np.float64(35.9), np.float64(69.4))
+V_memB_lr1e-5 epoch 1/6 loss 0.629 338s val (np.float64(35.2), np.float64(69.7)) best
+V_memB_lr1e-5 epoch 2/6 loss 0.587 317s val (np.float64(35.0), np.float64(68.2))
+V_memB_lr1e-5 epoch 3/6 loss 0.553 285s val (np.float64(34.6), np.float64(69.7))
+V_memB_lr1e-5 epoch 4/6 loss 0.532 337s val (np.float64(34.2), np.float64(69.3))
+V_memB_lr1e-5 décision : pas de progrès de plus de 0.2 AP depuis 3 époques, arrêt (meilleur 35.2)
+DONE

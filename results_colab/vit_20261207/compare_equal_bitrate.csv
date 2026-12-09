@@ -1,0 +1,8 @@
+method,tokens_chosen,gflops,ap_all_130kbps,ap_inside_130kbps,ap_outside_130kbps,ap_all_65kbps,ap_inside_65kbps,ap_outside_65kbps,energy_mj
+"ViT complet, flux uniforme",aucun élagage,15.14,32.8,36.1,10.4,29.3,33.0,7.0,1035.7
+"Notre méthode (carte de QP, flux RoI)",émetteur,4.71,28.1,37.8,0.1,27.3,37.0,0.0,357.9
+"Notre méthode + cache de la RoI (tau 2 px, R 16)",émetteur + vecteurs du flux,3.02,28.2,37.8,,27.5,37.1,,281.6
+"DynamicViT (rho = 0,7, réglé sur la validation), flux uniforme","récepteur, contenu",9.45,29.3,32.8,8.9,26.6,30.4,6.9,696.8
+"CodecSight (vecteurs, réutilisation)","récepteur, vecteurs + mémoire",12.9,32.3,35.6,10.3,28.7,32.4,6.8,904.2
+"Arena, F en 0-255 (boucle fermée, réutilisation)","émetteur, retour du récepteur + mémoire",9.91,32.7,36.1,9.9,29.3,33.0,6.8,744.9
+"Arena, F en RVB 0-1 (boucle fermée, réutilisation)","émetteur, retour du récepteur + mémoire",4.62,31.7,35.9,9.7,29.2,33.7,6.6,342.4

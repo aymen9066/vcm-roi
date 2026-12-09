@@ -159,7 +159,7 @@ step "Énergie de transmission simulée" \
 
 step "Figures complémentaires" \
      "Énergie de l'émetteur par résolution, comparaison des façons de suivre au récepteur (rejouée sur les détections de collect/), modèles à bande passante égale ; et le ViT sur HollywoodHeads (précision Colab, énergie portable). -> night3_figures/11_* à 13_*, vit_hh_*" \
-     bash -c "$PY $S/night3_extra_figures.py '$VCM_RESULTS' '$CONFIG' && $PY colab/vcm_vit_figures.py results_colab/vit_20261122 '$VCM_RESULTS/$CONFIG/night3_figures'"
+     bash -c "$PY $S/night3_extra_figures.py '$VCM_RESULTS' '$CONFIG' && $PY colab/3_vit_jetons_roi/vcm_vit_figures.py results_colab/vit_20261122 '$VCM_RESULTS/$CONFIG/night3_figures'"
 
 step "Données lisibles" \
      "Tableaux CSV au format long avec noms clairs (énergie par étape et totale, précision, qualité d'image, ViT, suivi, transmission) et copie des fichiers bruts. -> data/" \

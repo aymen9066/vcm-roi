@@ -1,0 +1,41 @@
+CodecSight 100/600
+CodecSight 200/600
+CodecSight 300/600
+CodecSight 400/600
+CodecSight 500/600
+CodecSight 600/600
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 4887.01it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 4933.95it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+boîtes V_full calculées
+Arena 100/600
+Arena 200/600
+Arena 300/600
+Arena 400/600
+Arena 500/600
+Arena 600/600
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 4144.55it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 4739.30it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+{'model': 'V_drop', 'test': 'arena_rgb01_mask', 'stream': 'arena_rgb01', 'qp': 27, 'kbps': np.float64(331.0), 'kept_patches': 173.9, 'coarse_tokens': 0, 'gflops': 3.7, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(65.5), 'ap': np.float64(27.7), 'recall': np.float64(68.5), 'precision': np.float64(60.0)}
+{'model': 'V_drop', 'test': 'arena_rgb01_mask', 'stream': 'arena_rgb01', 'qp': 32, 'kbps': np.float64(169.1), 'kept_patches': 173.6, 'coarse_tokens': 0, 'gflops': 3.7, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(63.9), 'ap': np.float64(26.9), 'recall': np.float64(67.7), 'precision': np.float64(59.0)}
+{'model': 'V_drop', 'test': 'arena_rgb01_mask', 'stream': 'arena_rgb01', 'qp': 37, 'kbps': np.float64(91.3), 'kept_patches': 176.4, 'coarse_tokens': 0, 'gflops': 3.7, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(60.3), 'ap': np.float64(26.2), 'recall': np.float64(65.4), 'precision': np.float64(54.6)}
+{'model': 'V_drop', 'test': 'arena_rgb01_mask', 'stream': 'arena_rgb01', 'qp': 42, 'kbps': np.float64(52.4), 'kept_patches': 179.3, 'coarse_tokens': 0, 'gflops': 3.8, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(54.8), 'ap': np.float64(23.4), 'recall': np.float64(60.3), 'precision': np.float64(52.7)}
+{'model': 'V_drop', 'test': 'arena_rgb01_mask', 'stream': 'arena_rgb01', 'qp': 47, 'kbps': np.float64(33.0), 'kept_patches': 183.1, 'coarse_tokens': 0, 'gflops': 3.8, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(45.3), 'ap': np.float64(19.2), 'recall': np.float64(53.0), 'precision': np.float64(45.7)}
+DONE

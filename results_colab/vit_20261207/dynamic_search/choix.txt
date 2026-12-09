@@ -1,0 +1,1 @@
+taux du dos, D_rho07, 4 époques : validation (meilleur AP) {'1e-5': 25.4, '5e-5': 30.7, '1e-4': 33.4} -> choisi 1e-4

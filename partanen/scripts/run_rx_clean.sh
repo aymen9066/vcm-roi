@@ -29,6 +29,6 @@ LOG=$VCM_RESULTS/run.log
 echo "=== ÉTAPE 1 — coûts unitaires du récepteur — $(date '+%T') ===" | tee -a "$LOG"
 $PY partanen/scripts/receiver_energy.py configs/rx_clean.yaml 2>&1 | tee -a "$LOG"
 echo "=== ÉTAPE 2 — énergie des ViT et des YOLOv8n (HollywoodHeads, laptop) — $(date '+%T') ===" | tee -a "$LOG"
-systemd-run --user --scope -q -p MemoryMax=2G -p MemorySwapMax=0 $PY colab/vcm_vit_energy.py --rounds 10 --block 40 2>&1 | tee -a "$LOG"
+systemd-run --user --scope -q -p MemoryMax=2G -p MemorySwapMax=0 $PY colab/3_vit_jetons_roi/vcm_vit_energy.py --rounds 10 --block 40 2>&1 | tee -a "$LOG"
 echo "=== FIN — $(date '+%T') ===" | tee -a "$LOG"
 echo "fin : $(date '+%F %T')" >> "$VCM_RESULTS/environment.txt"

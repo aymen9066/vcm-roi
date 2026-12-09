@@ -4,9 +4,9 @@
 #   V_full sur l'original (référence), sur le flux uniforme et sur les flux RoI ; V_drop sur les flux RoI avec les
 #   jetons hors RoI retirés (carte de QP du flux, lue dans frames/*.npz). Mêmes images évaluées que quality.csv.
 # Entrée 512x288 (32x18 patchs) : le 16:9 de Xiph sans déformation (HollywoodHeads était à 640x288).
-# AP toutes les têtes / dans la RoI / hors RoI (même calcul que sur Colab, colab/vcm_qp_split.score), contre les
+# AP toutes les têtes / dans la RoI / hors RoI (même calcul que sur Colab, colab/2_yolo_carte_qp/vcm_qp_split.py, score), contre les
 # étiquettes du projet (boîtes YOLOv8m nettoyées). L'énergie du ViT est celle mesurée le 22/11 (PyTorch, portable).
-# Énergie (--energy) : comme colab/vcm_vit_energy.py (22/11), mais sur les images Xiph de la nuit, QP 37 : V_full sur le
+# Énergie (--energy) : comme colab/3_vit_jetons_roi/vcm_vit_energy.py (22/11), mais sur les images Xiph de la nuit, QP 37 : V_full sur le
 # flux uniforme, V_drop sur le flux RoI (jetons retirés). 105 images (15 par vidéo), 8 tours de 40 images, ordre
 # alterné, énergie nette = RAPL - repos x durée. Décodage et préparation hors mesure.
 # Usage : VCM_RESULTS=... python partanen/scripts/vit_xiph.py configs/night3.yaml [--energy]  (sous plafond mémoire 2 Go)
@@ -19,7 +19,7 @@ import torch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "partanen"))
-sys.path.insert(0, os.path.join(ROOT, "colab"))
+sys.path[:0] = [os.path.join(ROOT, "colab", d) for d in sorted(os.listdir(os.path.join(ROOT, "colab"))) if d[:1].isdigit()]
 from run_experiment import load_config  # noqa: E402
 from vcm.data import load_labels, read_clip, sequence  # noqa: E402
 from vcm.encoder import decode_frames  # noqa: E402

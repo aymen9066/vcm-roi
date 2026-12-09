@@ -33,7 +33,7 @@ Source : `https://media.xiph.org/video/derf/y4m/`, fichiers placés dans `data/x
 
 **Sous-ensemble :** les 240 premières images de chaque vidéo (`frames: 240`). Le 360p et le 1080p sont fabriqués par FFmpeg (`scale`, filtre Lanczos), en YUV 4:2:0 (`partanen/vcm/data.py`). La nuit 3 utilise 7 séquences : vidyo1 et vidyo4 aux trois résolutions, KristenAndSara à 720p. La précision est calculée sur 30 images par séquence (une image sur 8, à partir de l'image 4).
 
-**Têtes de référence :** `data/xiph_well_known/heads/heads_flip.csv` (détections brutes du YOLOv8m de têtes, image et miroir, `colab/head_detect.py`), nettoyées en `heads_clean.csv` et `detections/` par `partanen/clean_heads.py` (refait à l'identique sur la copie propre). Elles sont dans le dépôt.
+**Têtes de référence :** `data/xiph_well_known/heads/heads_flip.csv` (détections brutes du YOLOv8m de têtes, image et miroir, `colab/1_preparation/head_detect.py`), nettoyées en `heads_clean.csv` et `detections/` par `partanen/clean_heads.py` (refait à l'identique sur la copie propre). Elles sont dans le dépôt.
 
 ### Jeu de données de Partanen et al. (réplication, réentraînement du suiveur)
 
@@ -44,7 +44,7 @@ Source : `https://ultravideo.fi/head_tracking_dataset.zip` (27 339 061 000 octet
 | `motion/a1.mv` … `a85.mv`, `detections/a1.txt` … `a85.txt` | 85 + 85 (`fetch_dataset.py`) | Entraînement (a1–a47) et test (a48–a85) du suiveur |
 | `videos/<seq>_1920x1080_30.yuv` | 25 vidéos de test (`fetch_video.py`) : a48, a49, a51–a58, a60–a62, a64, a65, a67–a71, a75, a76, a78, a83, a85 | Vecteurs de notre Kvazaar (`kvazaar_eval.py`), tableau II et figure 5 (a48) |
 
-**Partitions :** celles du papier, a1–a47 entraînement et a48–a85 test. Les poids `tracker_kvz_allqp_seed*` utilisés dans la chaîne VCM sont réappris sur a1–a47 réencodées par notre Kvazaar aux QP 27, 32, 37 et 42 (`colab/tracker_retrain.py`) ; aucune vidéo Xiph n'y entre.
+**Partitions :** celles du papier, a1–a47 entraînement et a48–a85 test. Les poids `tracker_kvz_allqp_seed*` utilisés dans la chaîne VCM sont réappris sur a1–a47 réencodées par notre Kvazaar aux QP 27, 32, 37 et 42 (`colab/1_preparation/tracker_retrain.py`) ; aucune vidéo Xiph n'y entre.
 
 ### HollywoodHeads (expériences Colab : YOLO qui lit la carte de QP, ViT à jetons RoI)
 
@@ -56,7 +56,7 @@ Source : `https://www.di.ens.fr/willow/research/headdetection/`, archive `Hollyw
 
 ### SCUT-HEAD A et B (entraînement de notre YOLOv8s uniquement)
 
-Source officielle : `https://github.com/HCIILAB/SCUT-HEAD-Dataset-Release`, qui renvoie vers Google Drive et Baidu (usage de recherche). Liens Google Drive utilisés par `colab/head_train.py` :
+Source officielle : `https://github.com/HCIILAB/SCUT-HEAD-Dataset-Release`, qui renvoie vers Google Drive et Baidu (usage de recherche). Liens Google Drive utilisés par `colab/1_preparation/head_train.py` :
 
 | Archive | Identifiant Drive | Taille (octets) | SHA-256 |
 |---|---|---|---|

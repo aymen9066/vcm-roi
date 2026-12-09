@@ -1,5 +1,5 @@
 # Fichier : partanen/clean_heads.py
-# Boîtes de référence propres pour la Fig. 4(c, d) : à partir des détections brutes de colab/head_detect.py,
+# Boîtes de référence propres pour la Fig. 4(c, d) : à partir des détections brutes de colab/1_preparation/head_detect.py,
 # garde seulement les vraies personnes de chaque vidéo (pas les visages d'affiche ni la chaise), une boîte par image.
 #   1. relie les boîtes d'une image à l'autre en pistes (IoU) ;
 #   2. garde les N pistes les plus présentes, sûres et grandes, N étant le nombre de personnes vu sur les images ;

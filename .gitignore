@@ -7,3 +7,5 @@ data/xiph_well_known/*.y4m
 data/xiph_well_known/clips/
 data/head_tracking/
 data/xiph_well_known/motion/
+# Poids du premier entraînement DynamicViT (remplacé par dynamic_final/, seul utilisé)
+results_colab/vit_20261207/dynamic/*/best.pt

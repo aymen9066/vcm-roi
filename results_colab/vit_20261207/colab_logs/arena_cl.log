@@ -1,0 +1,56 @@
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 5496.85it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 5315.08it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+boucle fermée rgb01 QP 27 : patchs gardés 0.184
+boucle fermée rgb01 QP 32 : patchs gardés 0.182
+boucle fermée rgb01 QP 37 : patchs gardés 0.187
+boucle fermée rgb01 QP 42 : patchs gardés 0.183
+boucle fermée rgb01 QP 47 : patchs gardés 0.183
+arena_rgb01_cl flux encodés 600
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 5409.72it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6742.28it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+boucle fermée u8 QP 27 : patchs gardés 0.595
+boucle fermée u8 QP 32 : patchs gardés 0.593
+boucle fermée u8 QP 37 : patchs gardés 0.594
+boucle fermée u8 QP 42 : patchs gardés 0.595
+boucle fermée u8 QP 47 : patchs gardés 0.594
+arena_cl flux encodés 600
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 4225.89it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 5566.48it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+{'model': 'V_full', 'test': 'arena_cl_reuse', 'stream': 'arena_cl', 'qp': 27, 'kbps': np.float64(516.7), 'kept_patches': 437.5, 'coarse_tokens': 0, 'gflops': 9.9, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(76.4), 'ap': np.float64(35.1), 'recall': np.float64(77.0), 'precision': np.float64(67.8)}
+{'model': 'V_full', 'test': 'arena_cl_reuse', 'stream': 'arena_cl', 'qp': 32, 'kbps': np.float64(242.8), 'kept_patches': 436.3, 'coarse_tokens': 0, 'gflops': 9.9, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(74.9), 'ap': np.float64(34.1), 'recall': np.float64(75.9), 'precision': np.float64(65.1)}
+{'model': 'V_full', 'test': 'arena_cl_reuse', 'stream': 'arena_cl', 'qp': 37, 'kbps': np.float64(122.6), 'kept_patches': 437.1, 'coarse_tokens': 0, 'gflops': 9.9, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(72.2), 'ap': np.float64(32.5), 'recall': np.float64(73.5), 'precision': np.float64(63.4)}
+{'model': 'V_full', 'test': 'arena_cl_reuse', 'stream': 'arena_cl', 'qp': 42, 'kbps': np.float64(64.4), 'kept_patches': 437.7, 'coarse_tokens': 0, 'gflops': 9.9, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(66.0), 'ap': np.float64(29.2), 'recall': np.float64(69.2), 'precision': np.float64(58.8)}
+{'model': 'V_full', 'test': 'arena_cl_reuse', 'stream': 'arena_cl', 'qp': 47, 'kbps': np.float64(36.4), 'kept_patches': 437.0, 'coarse_tokens': 0, 'gflops': 9.9, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(56.4), 'ap': np.float64(24.0), 'recall': np.float64(61.6), 'precision': np.float64(48.8)}
+{'model': 'V_full', 'test': 'arena_rgb01_cl_reuse', 'stream': 'arena_rgb01_cl', 'qp': 27, 'kbps': np.float64(300.5), 'kept_patches': 150.5, 'coarse_tokens': 0, 'gflops': 4.6, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(70.6), 'ap': np.float64(32.8), 'recall': np.float64(69.1), 'precision': np.float64(73.5)}
+{'model': 'V_full', 'test': 'arena_rgb01_cl_reuse', 'stream': 'arena_rgb01_cl', 'qp': 32, 'kbps': np.float64(152.9), 'kept_patches': 149.8, 'coarse_tokens': 0, 'gflops': 4.6, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(68.8), 'ap': np.float64(32.0), 'recall': np.float64(67.3), 'precision': np.float64(70.9)}
+{'model': 'V_full', 'test': 'arena_rgb01_cl_reuse', 'stream': 'arena_rgb01_cl', 'qp': 37, 'kbps': np.float64(82.9), 'kept_patches': 153.2, 'coarse_tokens': 0, 'gflops': 4.7, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(66.8), 'ap': np.float64(30.9), 'recall': np.float64(66.7), 'precision': np.float64(68.3)}
+{'model': 'V_full', 'test': 'arena_rgb01_cl_reuse', 'stream': 'arena_rgb01_cl', 'qp': 42, 'kbps': np.float64(48.5), 'kept_patches': 150.5, 'coarse_tokens': 0, 'gflops': 4.6, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(60.3), 'ap': np.float64(27.2), 'recall': np.float64(61.5), 'precision': np.float64(62.4)}
+{'model': 'V_full', 'test': 'arena_rgb01_cl_reuse', 'stream': 'arena_rgb01_cl', 'qp': 47, 'kbps': np.float64(31.9), 'kept_patches': 150.3, 'coarse_tokens': 0, 'gflops': 4.6, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(53.4), 'ap': np.float64(23.0), 'recall': np.float64(56.5), 'precision': np.float64(53.6)}
+DONE

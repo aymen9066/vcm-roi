@@ -25,7 +25,8 @@ Les données utilisées (fichiers exacts, partitions, versions, empreintes SHA-2
 | `partanen/kvazaar_mv_dump.patch` | Petit correctif qui fait écrire à Kvazaar ses vecteurs de mouvement (sans changer le flux). |
 | `partanen/tracker.py`, `train_eval.py`, `kvazaar_eval.py`, `well_known.py`, `paper_format.py`, `make_report.py`, `energy_bench.py` (avec `energy_meter.py` à la racine), `fetch_*.py` | Réplication du réseau de suivi de Partanen (entraînement, évaluation, comparaison avec son article). |
 | `partanen/clean_heads.py` | Fabrication des têtes de référence des vidéos Xiph (détections nettoyées). |
-| `colab/` | Code exécuté sur Google Colab (GPU) : têtes de référence, YOLOv8s, réentraînement du suiveur, modèles modifiés (ViT à jetons RoI). |
+| `colab/` | Code exécuté sur Google Colab (GPU), rangé par expérience : `1_preparation/` (têtes de référence, YOLOv8s, réentraînement du suiveur), `2_yolo_carte_qp/`, `3_vit_jetons_roi/`, `4_comparaisons/` (DynamicViT, Arena, CodecSight, cache de la RoI). Voir [`colab/README.md`](colab/README.md). |
+| `results_colab/` | Résultats des expériences Colab, un dossier daté par expérience, avec les poids des modèles utilisés pour les mesures d'énergie. |
 | `data/xiph_well_known/heads/heads_clean.csv` | Têtes de référence des vidéos Xiph (boîtes par image). |
 | `results_partanen/weights/` | Poids du réseau de suivi (3 graines) : `tracker_seed*` appris sur les vecteurs des auteurs, `tracker_kvz_allqp_seed*` réappris sur les vecteurs de notre Kvazaar (utilisés pour les résultats). |
 | `mesures/` | Résultats de la nuit 3 (ceux du rapport) en CSV lisibles, avec les données brutes dans `mesures/brut/` (voir « Résultats de la nuit 3 »). |
@@ -85,6 +86,7 @@ Les modèles et le binaire de Kvazaar sont dans le dépôt, déjà à leur place
 | `tools/kvazaar_install/bin/kvazaar` | Kvazaar 2.3.2 avec le correctif des vecteurs, compilé pour Linux x86-64 (dépend seulement de la bibliothèque C) | 3 Mo |
 | `tools/head_detector/` | Détecteurs de têtes : `yolo-head-nano.onnx` (émetteur et tâche), `yolo-head-small.onnx`, `yolo-head-medium.onnx` ; variantes `int8/`, `yolo-head-small-320.onnx`, `yolo-head-small-160.onnx` ; poids PyTorch de YOLOv8s (`yolo-head-small.pt`) | 300 Mo |
 | `results_colab/vit_20261122/weights/` | Les trois ViT (`V_full`, `V_drop`, `V_mix`), avec `eval_all.csv` (leur précision sur Colab) et `laptop_energy/` (leur énergie sur le portable) | 75 Mo |
+| `results_colab/vit_20261207/` | Comparaisons du 07/12 : DynamicViT final (`dynamic_final/D_rho07/best.pt`), jetons choisis par les règles d'Arena et de CodecSight (`baselines/*_masks.npz`), cache de la RoI (`cache/`), énergie (`laptop_energy/`), tableau final `compare_equal_bitrate.csv` | 87 Mo |
 | `results_colab/qp_yolo_20261121/runs/B_uniform_*_s0/` | YOLOv8n affiné sur HollywoodHeads (640 et 320), référence CNN de la mesure d'énergie du ViT | 12 Mo |
 | `data/hh_vit/npz/` | Extraits de test HollywoodHeads encodés (flux et cartes de QP), pour la mesure d'énergie du ViT | 7 Mo |
 
@@ -106,7 +108,7 @@ cd tools/kvazaar && ./autogen.sh && ./configure --prefix=$PWD/../kvazaar_install
 
 **Vidéos Xiph** (`Johnny_1280x720_60.y4m`, `KristenAndSara_1280x720_60.y4m`, `vidyo1_720p_60fps.y4m`, `vidyo3_720p_60fps.y4m`, `vidyo4_720p_60fps.y4m`), à placer dans `data/xiph_well_known/`. Elles se téléchargent depuis la collection de tests de Xiph (`https://media.xiph.org/video/derf/y4m/`). Le code coupe lui-même les 240 premières images et fabrique les versions 360p et 1080p.
 
-**Origine des détecteurs** (déjà fournis, voir le tableau ci-dessus) : `yolo-head-nano.onnx` et `yolo-head-medium.onnx` sont des modèles publics (dépôt Hugging Face `trysem/YOLOv8_head_detector`) ; `yolo-head-small.onnx` est notre YOLOv8s entraîné sur SCUT-HEAD (`colab/head_train.py`) ; les variantes INT8 et à entrée réduite se refabriquent avec `partanen/scripts/prepare_models.py`.
+**Origine des détecteurs** (déjà fournis, voir le tableau ci-dessus) : `yolo-head-nano.onnx` et `yolo-head-medium.onnx` sont des modèles publics (dépôt Hugging Face `trysem/YOLOv8_head_detector`) ; `yolo-head-small.onnx` est notre YOLOv8s entraîné sur SCUT-HEAD (`colab/1_preparation/head_train.py`) ; les variantes INT8 et à entrée réduite se refabriquent avec `partanen/scripts/prepare_models.py`.
 
 ## Vérifier l'installation
 
@@ -230,17 +232,59 @@ Pour réentraîner le réseau (moins de 3 minutes par graine sur le processeur) 
 | Élément | Source | Utilisé pour |
 |---|---|---|
 | Vidéos Xiph | `https://media.xiph.org/video/derf/y4m/` | Toute la chaîne VCM, figure 4(c, d) de Partanen |
-| Jeu de données de Partanen | `https://ultravideo.fi/head_tracking_dataset.zip` | Réplication de Partanen, réentraînement du suiveur (`colab/tracker_retrain.py`) |
+| Jeu de données de Partanen | `https://ultravideo.fi/head_tracking_dataset.zip` | Réplication de Partanen, réentraînement du suiveur (`colab/1_preparation/tracker_retrain.py`) |
 | Détecteurs de têtes YOLOv8n et YOLOv8m | Hugging Face `trysem/YOLOv8_head_detector` (fournis dans `tools/head_detector/`) | Émetteur et modèles de tâche |
-| SCUT-HEAD A et B | `https://github.com/HCIILAB/SCUT-HEAD-Dataset-Release` (liens Google Drive et Baidu des auteurs, usage de recherche) | Seulement l'entraînement de notre YOLOv8s (`colab/head_train.py`) ; le modèle obtenu est fourni (`tools/head_detector/yolo-head-small.onnx`), aucune mesure ne relit SCUT-HEAD |
+| SCUT-HEAD A et B | `https://github.com/HCIILAB/SCUT-HEAD-Dataset-Release` (liens Google Drive et Baidu des auteurs, usage de recherche) | Seulement l'entraînement de notre YOLOv8s (`colab/1_preparation/head_train.py`) ; le modèle obtenu est fourni (`tools/head_detector/yolo-head-small.onnx`), aucune mesure ne relit SCUT-HEAD |
 | HollywoodHeads | `https://www.di.ens.fr/willow/research/headdetection/` (serveur parfois lent) | Seulement les expériences Colab (YOLO qui lit la carte de QP, ViT à jetons RoI) ; les extraits de test encodés et les poids sont fournis (`data/hh_vit/`, `results_colab/`) |
 | YOLOS-Tiny | Hugging Face `hustvl/yolos-tiny`, téléchargé au premier chargement | Point de départ des ViT |
 
 ## Expériences sur Colab (`colab/`)
 
-Le carnet `colab/vcm_roi_experiments.ipynb` enchaîne, dans l'ordre : la préparation de la machine (Kvazaar au même commit que le portable, contrôle que Colab produit les mêmes flux), le téléchargement de HollywoodHeads, le test du YOLO qui lit la carte de QP (`vcm_qp_*.py`), puis le test du ViT à jetons RoI (`vcm_vit_*.py`). Ces scripts lisent et écrivent sur Google Drive (chemins `/content/drive/MyDrive/...` en tête de chaque fichier) ; ils sont faits pour tourner dans ce carnet. L'énergie du ViT, elle, se mesure sur le portable : `colab/vcm_vit_energy.py`.
+Le détail de chaque dossier et l'ordre des scripts sont dans [`colab/README.md`](colab/README.md).
 
-Autres scripts Colab : `head_detect.py` (têtes de référence des vidéos Xiph avec YOLOv8m), `head_train.py` (entraînement de YOLOv8s sur SCUT-HEAD), `tracker_retrain.py` (réseau de suivi réappris sur les vecteurs de notre Kvazaar, vidéos a1 à a47 du jeu de données de Partanen).
+Le carnet `colab/vcm_roi_experiments.ipynb` enchaîne les étapes, avec une explication avant chaque cellule :
+- **A.** Préparation de la machine : Kvazaar au même commit que le portable, et contrôle que Colab produit les mêmes flux.
+- **B.** Test du YOLO qui lit la carte de QP.
+- **C.** Test du ViT à jetons RoI.
+- **D.** Comparaisons avec l'état de l'art.
+- **E.** Annexe sur les têtes que l'émetteur rate.
+
+Ces scripts lisent et écrivent sur Google Drive (chemins en tête de chaque fichier) et sont faits pour tourner dans ce carnet. L'énergie des ViT se mesure sur le portable :
+- `colab/3_vit_jetons_roi/vcm_vit_energy.py` ;
+- `colab/4_comparaisons/vcm_vit_energy_baselines.py`.
+
+## Comparaison avec DynamicViT, Arena et CodecSight (`results_colab/vit_20261207/`)
+
+Le cadre est le même pour toutes les méthodes :
+- modèle de départ : YOLOS-Tiny affiné sur HollywoodHeads ;
+- test : les 120 extraits de test (2 films), au même balayage de QP ;
+- réglages : tous choisis sur le film de validation ;
+- énergie : processeur du portable (RAPL), jetons vraiment retirés, en mJ par image.
+
+Valeurs à débit égal (130 kb/s), interpolées sur le logarithme du débit :
+
+| Méthode | Qui choisit les jetons | AP toutes les têtes | AP têtes dans la RoI | GFLOPs | Énergie (mJ/image) |
+|---|---|---|---|---|---|
+| ViT complet, flux uniforme | personne | 32,8 | 36,1 | 15,1 | 1036 |
+| **V_drop** (notre méthode : carte de QP, flux RoI) | émetteur | 28,1 | 37,8 | 4,7 | 358 |
+| **V_drop + cache de la RoI** (notre amélioration) | émetteur + vecteurs du flux | 28,2 | 37,8 | 3,0 | 282 |
+| DynamicViT (rho = 0,7), flux uniforme | récepteur, contenu | 29,3 | 32,8 | 9,5 | 697 |
+| CodecSight (vecteurs, réutilisation) | récepteur, vecteurs + mémoire | 32,3 | 35,6 | 12,9 | 904 |
+| Arena (boucle fermée, réutilisation) | émetteur, retour du récepteur | 31,7 | 35,9 | 4,6 | 342 |
+
+Pour Arena, le tableau donne la variante au seuil F en RVB 0-1. La variante F en 0-255 est dans `compare_equal_bitrate.csv`.
+
+Notre méthode perd les têtes que l'émetteur ne voit pas : c'est la colonne « toutes les têtes ». Sur les têtes protégées, elle est la plus précise, avec l'énergie la plus basse.
+
+Le cache de la RoI réduit encore l'énergie de 21 % sur les films, sans perte de précision. Sur les vidéos Xiph (`xiph_cache/`), la baisse est de 47 %.
+
+Arena et CodecSight n'ont pas de code public. Leurs règles sont réimplémentées d'après les articles, et les écarts sont décrits en tête de `colab/4_comparaisons/vcm_vit_baselines.py`.
+
+Refaire le tableau et les figures :
+
+```bash
+.venv/bin/python colab/4_comparaisons/vcm_vit_compare.py
+```
 
 ## Limites connues du code
 

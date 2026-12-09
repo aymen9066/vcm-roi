@@ -12,14 +12,14 @@ RESULTS_DIR = os.environ.get("VCM_RESULTS", os.path.join(PROJECT, "results_parta
 KVAZAAR = os.path.join(PROJECT, "tools", "kvazaar_install", "bin", "kvazaar")
 WEIGHTS_DIR = os.path.join(PROJECT, "results_partanen", "weights")
 # Poids du suiveur : "authors" = appris sur les vecteurs des auteurs (réplication) ; "kvz_*" = réappris sur Colab avec
-# les vecteurs de notre Kvazaar sur a1 à a47 (colab/tracker_retrain.py), à QP 37 seul ou à tous les QP de l'expérience.
+# les vecteurs de notre Kvazaar sur a1 à a47 (colab/1_preparation/tracker_retrain.py), à QP 37 seul ou à tous les QP de l'expérience.
 TRACKER_WEIGHTS = {"authors": os.path.join(WEIGHTS_DIR, "tracker_seed{}.pt"),
                    "kvz_qp37": os.path.join(WEIGHTS_DIR, "tracker_kvz_qp37_seed{}.pt"),
                    "kvz_allqp": os.path.join(WEIGHTS_DIR, "tracker_kvz_allqp_seed{}.pt")}
 # Détecteurs de têtes YOLOv8 entraînés sur SCUT-HEAD A+B (Abcfsa/YOLOv8_head_detector, version ONNX de trysem, MIT).
 # Même source et même entraînement pour les deux tailles : seule la taille du réseau change entre eux.
 HEAD_DIR = os.path.join(PROJECT, "tools", "head_detector")
-# head_s : YOLOv8s entraîné par nous sur Colab (colab/head_train.py), recette Ultralytics par défaut, même jeu A+B ;
+# head_s : YOLOv8s entraîné par nous sur Colab (colab/1_preparation/head_train.py), recette Ultralytics par défaut, même jeu A+B ;
 # sa recette diffère donc de celle, non publiée, des deux autres.
 TASK_MODELS = {"head_n": os.path.join(HEAD_DIR, "yolo-head-nano.onnx"),
                "head_s": os.path.join(HEAD_DIR, "yolo-head-small.onnx"),

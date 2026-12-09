@@ -1,0 +1,102 @@
+CodecSight 100/600
+CodecSight 200/600
+CodecSight 300/600
+CodecSight 400/600
+CodecSight 500/600
+CodecSight 600/600
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 4131.07it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 5153.34it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 3990.70it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 5003.01it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+boîtes V_full calculées
+boîtes V_full calculées
+Arena 100/600
+Arena 100/600
+Arena 200/600
+Arena 200/600
+Arena 300/600
+Arena 300/600
+Arena 400/600
+Arena 400/600
+Arena 500/600
+Arena 500/600
+Arena 600/600
+Arena 600/600
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 3683.16it/s]
+Loading weights: 100%|██████████| 211/211 [00:00<00:00, 3954.08it/s]
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 3696.39it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Loading weights: 100%|██████████| 211/211 [00:00<00:00, 3524.67it/s]
+[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
+Key                                     | Status   |                                                                                        
+----------------------------------------+----------+----------------------------------------------------------------------------------------
+class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
+class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+{'model': 'V_drop', 'test': 'codecsight_mv_mask', 'stream': 'codecsight_mv', 'qp': 27, 'kbps': np.float64(547.4), 'kept_patches': 628.3, 'coarse_tokens': 0, 'gflops': 12.8, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(74.9), 'ap': np.float64(32.1), 'recall': np.float64(76.3), 'precision': np.float64(65.5)}
+{'model': 'V_drop', 'test': 'codecsight_mv_mask', 'stream': 'codecsight_mv', 'qp': 27, 'kbps': np.float64(547.4), 'kept_patches': 628.3, 'coarse_tokens': 0, 'gflops': 12.8, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(74.9), 'ap': np.float64(32.1), 'recall': np.float64(76.3), 'precision': np.float64(65.5)}
+{'model': 'V_drop', 'test': 'codecsight_mv_mask', 'stream': 'codecsight_mv', 'qp': 32, 'kbps': np.float64(261.1), 'kept_patches': 616.6, 'coarse_tokens': 0, 'gflops': 12.5, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(73.3), 'ap': np.float64(31.7), 'recall': np.float64(75.4), 'precision': np.float64(63.5)}
+{'model': 'V_drop', 'test': 'codecsight_mv_mask', 'stream': 'codecsight_mv', 'qp': 32, 'kbps': np.float64(261.1), 'kept_patches': 616.6, 'coarse_tokens': 0, 'gflops': 12.5, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(73.3), 'ap': np.float64(31.7), 'recall': np.float64(75.4), 'precision': np.float64(63.5)}
+{'model': 'V_drop', 'test': 'codecsight_mv_mask', 'stream': 'codecsight_mv', 'qp': 37, 'kbps': np.float64(133.6), 'kept_patches': 604.1, 'coarse_tokens': 0, 'gflops': 12.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(70.9), 'ap': np.float64(30.8), 'recall': np.float64(74.0), 'precision': np.float64(59.8)}
+{'model': 'V_drop', 'test': 'codecsight_mv_mask', 'stream': 'codecsight_mv', 'qp': 37, 'kbps': np.float64(133.6), 'kept_patches': 604.1, 'coarse_tokens': 0, 'gflops': 12.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(70.9), 'ap': np.float64(30.8), 'recall': np.float64(74.0), 'precision': np.float64(59.8)}
+{'model': 'V_drop', 'test': 'codecsight_mv_mask', 'stream': 'codecsight_mv', 'qp': 42, 'kbps': np.float64(70.8), 'kept_patches': 589.7, 'coarse_tokens': 0, 'gflops': 11.9, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(66.1), 'ap': np.float64(28.3), 'recall': np.float64(69.5), 'precision': np.float64(59.0)}
+{'model': 'V_drop', 'test': 'codecsight_mv_mask', 'stream': 'codecsight_mv', 'qp': 42, 'kbps': np.float64(70.8), 'kept_patches': 589.7, 'coarse_tokens': 0, 'gflops': 11.9, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(66.1), 'ap': np.float64(28.3), 'recall': np.float64(69.5), 'precision': np.float64(59.0)}
+{'model': 'V_drop', 'test': 'codecsight_mv_mask', 'stream': 'codecsight_mv', 'qp': 47, 'kbps': np.float64(40.0), 'kept_patches': 555.0, 'coarse_tokens': 0, 'gflops': 11.1, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(51.0), 'ap': np.float64(21.3), 'recall': np.float64(57.2), 'precision': np.float64(46.9)}
+Traceback (most recent call last):
+  File "/content/vcm/vcm_vit_baselines.py", line 277, in <module>
+    {"setup": setup, "codecsight": codecsight, "arena": arena, "arena_rgb01": lambda: arena("rgb01"), "eval": evaluate}[m]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/content/vcm/vcm_vit_baselines.py", line 263, in evaluate
+    m = [masks[os.path.basename(p)[:-7]][int(p[-6:-4])] for p in images]
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/numpy/lib/_npyio_impl.py", line 245, in __getitem__
+    with self.zip.open(key) as bytes:
+         ~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1704, in open
+    raise BadZipFile("Bad magic number for file header")
+zipfile.BadZipFile: Bad magic number for file header
+DONE
+{'model': 'V_drop', 'test': 'codecsight_mv_mask', 'stream': 'codecsight_mv', 'qp': 47, 'kbps': np.float64(40.0), 'kept_patches': 555.0, 'coarse_tokens': 0, 'gflops': 11.1, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(51.0), 'ap': np.float64(21.3), 'recall': np.float64(57.2), 'precision': np.float64(46.9)}
+Traceback (most recent call last):
+  File "/content/vcm/vcm_vit_baselines.py", line 277, in <module>
+    {"setup": setup, "codecsight": codecsight, "arena": arena, "arena_rgb01": lambda: arena("rgb01"), "eval": evaluate}[m]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/content/vcm/vcm_vit_baselines.py", line 263, in evaluate
+    m = [masks[os.path.basename(p)[:-7]][int(p[-6:-4])] for p in images]
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/numpy/lib/_npyio_impl.py", line 245, in __getitem__
+    with self.zip.open(key) as bytes:
+         ~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/zipfile/__init__.py", line 1704, in open
+    raise BadZipFile("Bad magic number for file header")
+zipfile.BadZipFile: Bad magic number for file header
+DONE
