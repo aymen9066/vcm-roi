@@ -7,5 +7,3 @@ data/xiph_well_known/*.y4m
 data/xiph_well_known/clips/
 data/head_tracking/
 data/xiph_well_known/motion/
-# Essais abandonnés des comparaisons (variantes ours/ourskf, mémoire, D_match, 1er DynamicViT) : gardés hors du dépôt
-results_colab/vit_20261207/_hors_depot/
