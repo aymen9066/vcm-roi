@@ -1,36 +1,0 @@
-Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 5338.45it/s]
-[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
-Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 3754.70it/s]
-[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
-Key                                     | Status   |                                                                                        
-----------------------------------------+----------+----------------------------------------------------------------------------------------
-class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
-class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
-
-Notes:
-- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
-V_memB départ V_full, masque B, val avant entraînement (np.float64(35.9), np.float64(69.4))
-V_memB epoch 1/10 loss 0.639 139s val (np.float64(33.0), np.float64(67.7)) best
-V_memB epoch 2/10 loss 0.652 130s val (np.float64(34.2), np.float64(68.7)) best
-V_memB epoch 3/10 loss 0.637 129s val (np.float64(34.8), np.float64(68.7)) best
-V_memB epoch 4/10 loss 0.610 129s val (np.float64(34.2), np.float64(69.0))
-V_memB epoch 5/10 loss 0.562 128s val (np.float64(33.5), np.float64(69.0))
-V_memB epoch 6/10 loss 0.521 128s val (np.float64(33.1), np.float64(66.9))
-V_memB décision : pas de progrès de plus de 0.2 AP depuis 3 époques, arrêt (meilleur 34.8)
-Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 5571.39it/s]
-[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
-Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6386.79it/s]
-[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
-Key                                     | Status   |                                                                                        
-----------------------------------------+----------+----------------------------------------------------------------------------------------
-class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
-class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
-
-Notes:
-- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
-{'model': 'V_memB', 'test': 'ourskf_B_reuse_V_memB', 'stream': 'ourskf_B', 'qp': 27, 'kbps': np.float64(278.4), 'kept_patches': 152.2, 'coarse_tokens': 0, 'gflops': 4.6, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(61.3), 'ap': np.float64(26.4), 'recall': np.float64(68.8), 'precision': np.float64(48.9)}
-{'model': 'V_memB', 'test': 'ourskf_B_reuse_V_memB', 'stream': 'ourskf_B', 'qp': 32, 'kbps': np.float64(141.9), 'kept_patches': 152.1, 'coarse_tokens': 0, 'gflops': 4.6, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(60.1), 'ap': np.float64(25.9), 'recall': np.float64(68.0), 'precision': np.float64(43.7)}
-{'model': 'V_memB', 'test': 'ourskf_B_reuse_V_memB', 'stream': 'ourskf_B', 'qp': 37, 'kbps': np.float64(76.4), 'kept_patches': 151.9, 'coarse_tokens': 0, 'gflops': 4.6, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(58.0), 'ap': np.float64(24.9), 'recall': np.float64(67.2), 'precision': np.float64(42.0)}
-{'model': 'V_memB', 'test': 'ourskf_B_reuse_V_memB', 'stream': 'ourskf_B', 'qp': 42, 'kbps': np.float64(45.5), 'kept_patches': 152.0, 'coarse_tokens': 0, 'gflops': 4.6, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(54.3), 'ap': np.float64(23.6), 'recall': np.float64(63.1), 'precision': np.float64(39.1)}
-{'model': 'V_memB', 'test': 'ourskf_B_reuse_V_memB', 'stream': 'ourskf_B', 'qp': 47, 'kbps': np.float64(31.1), 'kept_patches': 152.5, 'coarse_tokens': 0, 'gflops': 4.7, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(50.8), 'ap': np.float64(21.1), 'recall': np.float64(61.4), 'precision': np.float64(33.4)}
-DONE

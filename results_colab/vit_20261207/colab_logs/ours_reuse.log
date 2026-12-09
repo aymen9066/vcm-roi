@@ -1,18 +1,0 @@
-nos masques : 600 clips, patchs gardés 0.329
-Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 4991.36it/s]
-[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
-Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 4090.87it/s]
-[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
-Key                                     | Status   |                                                                                        
-----------------------------------------+----------+----------------------------------------------------------------------------------------
-class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
-class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
-
-Notes:
-- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
-{'model': 'V_full', 'test': 'ours_reuse', 'stream': 'ours', 'qp': 27, 'kbps': np.float64(256.9), 'kept_patches': 252.2, 'coarse_tokens': 0, 'gflops': 6.5, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(65.3), 'ap': np.float64(30.5), 'recall': np.float64(67.8), 'precision': np.float64(58.3)}
-{'model': 'V_full', 'test': 'ours_reuse', 'stream': 'ours', 'qp': 32, 'kbps': np.float64(129.2), 'kept_patches': 252.4, 'coarse_tokens': 0, 'gflops': 6.5, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(62.6), 'ap': np.float64(29.7), 'recall': np.float64(66.1), 'precision': np.float64(55.3)}
-{'model': 'V_full', 'test': 'ours_reuse', 'stream': 'ours', 'qp': 37, 'kbps': np.float64(68.5), 'kept_patches': 251.9, 'coarse_tokens': 0, 'gflops': 6.5, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(60.6), 'ap': np.float64(27.7), 'recall': np.float64(64.7), 'precision': np.float64(55.7)}
-{'model': 'V_full', 'test': 'ours_reuse', 'stream': 'ours', 'qp': 42, 'kbps': np.float64(41.5), 'kept_patches': 252.1, 'coarse_tokens': 0, 'gflops': 6.5, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(56.5), 'ap': np.float64(25.5), 'recall': np.float64(59.3), 'precision': np.float64(52.8)}
-{'model': 'V_full', 'test': 'ours_reuse', 'stream': 'ours', 'qp': 47, 'kbps': np.float64(29.8), 'kept_patches': 251.7, 'coarse_tokens': 0, 'gflops': 6.5, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(50.1), 'ap': np.float64(21.6), 'recall': np.float64(55.6), 'precision': np.float64(46.3)}
-DONE

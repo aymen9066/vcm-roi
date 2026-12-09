@@ -8,7 +8,7 @@
 #     Arena en boucle fermée). Image courante seulement ; l'image clé / I coûte comme vit_full_uniform (pondérer 1/16
 #     pour CodecSight, 1/32 pour Arena). Le coût ne dépend que du nombre de jetons, pas des poids.
 #   vit_drop_cache : notre V_drop + cache de la RoI (images consécutives, rafraîchissements compris)
-#   dyn_D_rho07/D_match : DynamicViT, image entière du flux uniforme QP 42, top-k réel aux couches d'élagage
+#   dyn_D_rho07 : DynamicViT (réglé sur la validation), image entière du flux uniforme QP 42, top-k réel aux couches d'élagage
 # Le coût d'un ViT ne dépend que du nombre de jetons : les règles utilisent les mêmes images, avec leurs propres listes
 # de jetons. Résultats : results_colab/vit_20261207/laptop_energy/<date>/energy.csv
 # Usage : .venv/bin/python colab/4_comparaisons/vcm_vit_energy_baselines.py [--frames 96] [--rounds 5] [--dry]

@@ -1,25 +1,0 @@
-Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6750.09it/s]
-[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
-Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 4675.11it/s]
-[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
-Key                                     | Status   |                                                                                        
-----------------------------------------+----------+----------------------------------------------------------------------------------------
-class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
-class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
-
-Notes:
-- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
-Traceback (most recent call last):
-  File "/content/vcm/vcm_vit_baselines.py", line 277, in <module>
-    {"setup": setup, "codecsight": codecsight, "arena": arena, "arena_rgb01": lambda: arena("rgb01"), "eval": evaluate}[m]()
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/content/vcm/vcm_vit_baselines.py", line 263, in evaluate
-    m = [masks[os.path.basename(p)[:-7]][int(p[-6:-4])] for p in images]
-         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/numpy/lib/_npyio_impl.py", line 245, in __getitem__
-    with self.zip.open(key) as bytes:
-         ~~~~~~~~~~~~~^^^^^
-  File "/usr/lib/python3.13/zipfile/__init__.py", line 1704, in open
-    raise BadZipFile("Bad magic number for file header")
-zipfile.BadZipFile: Bad magic number for file header
-DONE

@@ -1,21 +1,0 @@
-Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6665.75it/s]
-[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `91`.
-Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 6535.74it/s]
-[transformers] [1mYolosForObjectDetection LOAD REPORT[0m from: hustvl/yolos-tiny
-Key                                     | Status   |                                                                                        
-----------------------------------------+----------+----------------------------------------------------------------------------------------
-class_labels_classifier.layers.2.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92]) vs model:torch.Size([2])          
-class_labels_classifier.layers.2.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([92, 192]) vs model:torch.Size([2, 192])
-
-Notes:
-- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
-{'model': 'D_match', 'test': 'uniform_dynamic', 'stream': 'uniform', 'qp': 27, 'kbps': np.float64(516.3), 'kept_patches': 232.5, 'coarse_tokens': 0, 'gflops': 5.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(56.8), 'ap': np.float64(19.5), 'recall': np.float64(61.9), 'precision': np.float64(62.9)}
-{'model': 'D_match', 'test': 'roi_dynamic', 'stream': 'roi', 'qp': 27, 'kbps': np.float64(256.9), 'kept_patches': 232.5, 'coarse_tokens': 0, 'gflops': 5.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(55.9), 'ap': np.float64(19.6), 'recall': np.float64(60.5), 'precision': np.float64(61.1)}
-{'model': 'D_match', 'test': 'uniform_dynamic', 'stream': 'uniform', 'qp': 32, 'kbps': np.float64(242.3), 'kept_patches': 232.5, 'coarse_tokens': 0, 'gflops': 5.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(55.2), 'ap': np.float64(19.1), 'recall': np.float64(59.7), 'precision': np.float64(59.9)}
-{'model': 'D_match', 'test': 'roi_dynamic', 'stream': 'roi', 'qp': 32, 'kbps': np.float64(129.2), 'kept_patches': 232.5, 'coarse_tokens': 0, 'gflops': 5.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(55.2), 'ap': np.float64(18.9), 'recall': np.float64(59.1), 'precision': np.float64(60.5)}
-{'model': 'D_match', 'test': 'uniform_dynamic', 'stream': 'uniform', 'qp': 37, 'kbps': np.float64(122.1), 'kept_patches': 232.5, 'coarse_tokens': 0, 'gflops': 5.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(53.3), 'ap': np.float64(18.8), 'recall': np.float64(57.1), 'precision': np.float64(57.1)}
-{'model': 'D_match', 'test': 'roi_dynamic', 'stream': 'roi', 'qp': 37, 'kbps': np.float64(68.5), 'kept_patches': 232.5, 'coarse_tokens': 0, 'gflops': 5.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(50.7), 'ap': np.float64(17.5), 'recall': np.float64(53.5), 'precision': np.float64(58.4)}
-{'model': 'D_match', 'test': 'uniform_dynamic', 'stream': 'uniform', 'qp': 42, 'kbps': np.float64(64.0), 'kept_patches': 232.5, 'coarse_tokens': 0, 'gflops': 5.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(49.2), 'ap': np.float64(16.8), 'recall': np.float64(53.9), 'precision': np.float64(55.9)}
-{'model': 'D_match', 'test': 'roi_dynamic', 'stream': 'roi', 'qp': 42, 'kbps': np.float64(41.5), 'kept_patches': 232.5, 'coarse_tokens': 0, 'gflops': 5.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(46.9), 'ap': np.float64(15.9), 'recall': np.float64(49.9), 'precision': np.float64(57.4)}
-{'model': 'D_match', 'test': 'uniform_dynamic', 'stream': 'uniform', 'qp': 47, 'kbps': np.float64(36.2), 'kept_patches': 232.5, 'coarse_tokens': 0, 'gflops': 5.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(42.7), 'ap': np.float64(14.1), 'recall': np.float64(46.6), 'precision': np.float64(53.0)}
-{'model': 'D_match', 'test': 'roi_dynamic', 'stream': 'roi', 'qp': 47, 'kbps': np.float64(29.8), 'kept_patches': 232.5, 'coarse_tokens': 0, 'gflops': 5.2, 'heads': 'all', 'n_heads': 6318, 'ap50': np.float64(42.9), 'ap': np.float64(13.4), 'recall': np.float64(45.5), 'precision': np.float64(56.6)}

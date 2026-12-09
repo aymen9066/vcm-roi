@@ -11,12 +11,14 @@
 # modèle non élagué gelé, et à l'inférence on garde vraiment les top-k jetons (les autres sont retirés du calcul).
 # Adapté à la détection : la perte de tâche est celle de YOLOS (appariement hongrois) ; la distillation porte sur les
 # logits de classe des 100 jetons de détection (KL) et sur les jetons d'image gardés à la dernière couche (KL, comme le
-# code officiel). Le jeton CLS et les 100 jetons de détection ne sont jamais élagués. Pas de 30 époques comme le papier
-# (ImageNet) mais 10 : les prédicteurs, partis de zéro, ont un pas d'apprentissage 10 fois plus grand que le ViT.
-# Départ : notre V_full (best.pt), aussi enseignant. Deux réglages :
-#   D_rho07 : couches 3, 6, 9 et rho = 0,7 (réglage du papier, environ -35 % de calcul) ;
-#   D_match : couches 1, 4, 7 et rho = 0,5 (50 / 25 / 12,5 %), calcul moyen proche de V_drop (environ 32 % des jetons).
-# Usage : python vcm_vit_dynamic.py check | time --cfg D_match | train --cfg D_match --epochs 10 | eval --cfg D_match
+# code officiel). Le jeton CLS et les 100 jetons de détection ne sont jamais élagués.
+# Départ : notre V_full (best.pt), aussi enseignant. Réglage D_rho07 : élagage aux couches 3, 6, 9 avec rho = 0,7
+# (réglage du papier, environ -35 % de calcul).
+# Entraînement retenu (valeurs par défaut ci-dessous) : pas de gel du dos, taux du prédicteur 1e-3 et du dos 1e-4
+# (choisi sur la validation parmi 1e-5, 5e-5 et 1e-4, voir dynamic_search/choix.txt), poids du ratio 2 (papier),
+# 10 époques au plus, meilleure époque sur la validation. Sortie : vit/dynamic_final/D_rho07/.
+# Usage : python vcm_vit_dynamic.py check | time | train | eval
+#   recherche du taux du dos : train --epochs 4 --lr <10 x taux du dos> --patience 99 --tag rho07_bb<taux> --out dynamic_search
 import argparse
 import glob
 import math
@@ -36,8 +38,8 @@ COLAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # dossier c
 sys.path[1:1] = [os.path.join(COLAB, d) for d in sorted(os.listdir(COLAB)) if d[:1].isdigit()]  # scripts voisins
 import vcm_vit_tokens as T  # noqa: E402
 
-CONFIGS = {"D_rho07": dict(locs=(3, 6, 9), rho=0.7), "D_match": dict(locs=(1, 4, 7), rho=0.5)}
-OUT = os.path.join(T.OUT, "dynamic_v2")  # 2e entraînement, recette officielle (le 1er reste dans dynamic/)
+CONFIGS = {"D_rho07": dict(locs=(3, 6, 9), rho=0.7)}
+OUT = os.path.join(T.OUT, "dynamic_final")
 N = T.GH * T.GW  # 720 jetons d'image
 RATIO_W, DISTILL_W = 2.0, 0.5
 
@@ -169,13 +171,12 @@ def predictor_gflops(cfg, d=192):
 
 
 # ---------- entraînement (reprend après une coupure : ckpt.pt sur Drive à chaque époque) ----------
-def train(cfg, epochs, batch, lr, workers, limit=None, freeze=5, patience=3, min_delta=0.2, ratio_w=RATIO_W, bb_mult=0.01, tag=None):
-    """Recette officielle (papier § 4 et annexe ; README du dépôt) : départ du modèle entraîné (V_full) et prédicteurs
-    neufs ; dos du réseau GELÉ les `freeze` premières époques ; taux du prédicteur 1e-3 x lot / 1024, dos à 0,01 x ce
-    taux ; distillation 0,5 ; jusqu'à 30 époques. Deux écarts, constatés au 1er essai (07/12, journal D_match_essai1) :
-    la perte de détection domine la perte de ratio au poids 2 (le prédicteur se remet à tout garder dès l'époque 2),
-    d'où le poids 5 que le papier utilise pour DeiT-B ; et le taux 1e-3 x 32 / 1024 laisse le dos à 3e-7 alors que nous
-    avons 66 fois moins d'exemples qu'ImageNet, d'où un taux de prédicteur 10 fois plus grand (dos toujours à 0,01 x).
+def train(cfg, epochs, batch, lr, workers, limit=None, freeze=0, patience=3, min_delta=0.2, ratio_w=RATIO_W, bb_mult=0.1, tag=None):
+    """Point de départ : la recette officielle (papier § 4 et annexe ; README du dépôt), soit modèle entraîné (V_full)
+    et prédicteurs neufs, dos GELÉ les premières époques, taux du prédicteur 1e-3 x lot / 1024, dos à 0,01 x ce taux,
+    distillation 0,5, 30 époques. Sur notre tâche (détection, 66 fois moins d'exemples qu'ImageNet), cette recette
+    laisse le dos presque immobile et fait moins bien sur la validation ; d'où le réglage retenu : pas de gel,
+    prédicteur à 1e-3, dos à 0,1 x ce taux (1e-4, choisi sur la validation), 10 époques au plus.
     Garde-fous : à la fin du gel, si un ratio gardé s'écarte de plus de 0,05 de sa cible, gel prolongé (2 époques au
     plus) ; validation à chaque époque (élagage réel de l'inférence), arrêt quand le meilleur AP ne progresse plus de
     min_delta pendant `patience` époques après le dégel ; meilleure époque gardée ; arrêt si la perte n'est pas finie."""
@@ -328,7 +329,7 @@ def evaluate(cfg, tag=None):
 def check():
     """1) sans élagage (politique pleine), notre bloc = forward de vcm_vit_tokens ; 2) l'attention masquée avec une
     politique = le modèle où les jetons sont vraiment retirés (sorties des jetons de détection) ; 3) GFLOPs."""
-    model = build("D_match").cuda().eval()
+    model = build("D_rho07").cuda().eval()
     data = T.TrainSet("train", "V_full")
     x, _, _ = T.collate([data[i] for i in range(2)])
     x = x.cuda()
@@ -360,17 +361,17 @@ def check():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["check", "time", "train", "eval"])
-    ap.add_argument("--cfg", default="D_match", choices=list(CONFIGS))
-    ap.add_argument("--epochs", type=int, default=30)
+    ap.add_argument("--cfg", default="D_rho07", choices=list(CONFIGS))
+    ap.add_argument("--epochs", type=int, default=10)
     ap.add_argument("--batch", type=int, default=32)
-    ap.add_argument("--lr", type=float, default=0, help="taux du prédicteur ; 0 = 1e-3 x lot / 1024 (papier)")
+    ap.add_argument("--lr", type=float, default=1e-3, help="taux du prédicteur ; 0 = 1e-3 x lot / 1024 (papier)")
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--ratio-w", type=float, default=RATIO_W)
-    ap.add_argument("--bb-mult", type=float, default=0.01, help="taux du dos = bb_mult x taux du prédicteur")
-    ap.add_argument("--freeze", type=int, default=5)
+    ap.add_argument("--bb-mult", type=float, default=0.1, help="taux du dos = bb_mult x taux du prédicteur")
+    ap.add_argument("--freeze", type=int, default=0)
     ap.add_argument("--patience", type=int, default=3)
     ap.add_argument("--tag", help="dossier du run (recherche d'hyperparamètres)")
-    ap.add_argument("--out", help="dossier de sortie sous vit/ (défaut dynamic_v2)")
+    ap.add_argument("--out", help="dossier de sortie sous vit/ (défaut dynamic_final)")
     a = ap.parse_args()
     if a.out:
         OUT = os.path.join(T.OUT, a.out)

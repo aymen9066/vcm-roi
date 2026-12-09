@@ -274,11 +274,13 @@ Valeurs à débit égal (130 kb/s), interpolées sur le logarithme du débit :
 
 Pour Arena, le tableau donne la variante au seuil F en RVB 0-1. La variante F en 0-255 est dans `compare_equal_bitrate.csv`.
 
-Notre méthode perd les têtes que l'émetteur ne voit pas : c'est la colonne « toutes les têtes ». Sur les têtes protégées, elle est la plus précise, avec l'énergie la plus basse.
+Notre méthode perd les têtes que l'émetteur ne voit pas : c'est la colonne « toutes les têtes ». Sur les têtes protégées, elle est la plus précise. Avec le cache de la RoI, elle a aussi l'énergie la plus basse ; sans le cache, Arena (F en RVB 0-1) consomme un peu moins (342 contre 358 mJ), mais il lui faut une voie de retour du récepteur vers la caméra.
 
-Le cache de la RoI réduit encore l'énergie de 21 % sur les films, sans perte de précision. Sur les vidéos Xiph (`xiph_cache/`), la baisse est de 47 %.
+Le cache de la RoI réduit encore l'énergie de 21 % sur les films, sans perte de précision. Sur les vidéos Xiph (`xiph_cache/`, script `partanen/scripts/vit_xiph_cache.py`), la baisse est de 47 %, à précision égale en moyenne sur les 21 cas (7 vidéos x QP 32, 37, 42).
 
 Arena et CodecSight n'ont pas de code public. Leurs règles sont réimplémentées d'après les articles, et les écarts sont décrits en tête de `colab/4_comparaisons/vcm_vit_baselines.py`.
+
+Le DynamicViT retenu est celui de `dynamic_final/` (taux du dos choisi sur la validation : `dynamic_search/choix.txt`). Les essais abandonnés en cours de route (autres réglages de DynamicViT, variantes de notre récepteur avec image clé ou mémoire) ne sont pas dans le dépôt.
 
 Refaire le tableau et les figures :
 

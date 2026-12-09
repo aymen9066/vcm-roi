@@ -40,8 +40,8 @@ Les comparaisons utilisent les mêmes 120 extraits de test, le même balayage de
 |---|---|
 | `vcm_vit_dynamic.py` | **DynamicViT** (Rao et al., NeurIPS 2021) : le prédicteur de jetons de leur code officiel (licence MIT), adapté à la détection. Il élague au récepteur, d'après le contenu, sur l'image entière. |
 | `vcm_vit_baselines.py` | Règles de choix des jetons d'**Arena** (Peng et al., IEEE TC 2026) et de **CodecSight** (Zou et al., arXiv 2604.06036). Leur code n'est pas public : elles sont réimplémentées d'après les articles, et les écarts sont dits dans l'en-tête. |
-| `vcm_vit_reuse.py` | Les mêmes règles avec réutilisation des jetons sautés, comme dans leurs systèmes. Arena tourne en boucle fermée. |
-| `vcm_vit_cache.py` | **Notre amélioration**, V_drop + cache de la RoI : on ne recalcule que les jetons de la RoI qui ont bougé d'après les vecteurs du flux, avec un rafraîchissement toutes les 16 images. Pas de réentraînement. |
+| `vcm_vit_reuse.py` | Les mêmes règles avec réutilisation des jetons sautés, comme dans leurs systèmes. Arena tourne en boucle fermée : ce sont les versions du tableau final. |
+| `vcm_vit_cache.py` | **Notre amélioration**, V_drop + cache de la RoI : on ne recalcule que les jetons de la RoI qui ont bougé d'après les vecteurs du flux, avec un rafraîchissement toutes les 16 images. Pas de réentraînement. La même règle sur les vidéos Xiph (précision et énergie sur le portable) : `partanen/scripts/vit_xiph_cache.py`. |
 | `vcm_vit_energy_baselines.py` | Énergie de chaque méthode sur le portable (RAPL, jetons vraiment retirés). |
 | `vcm_vit_compare.py` | Tableau à débit égal et figures (`results_colab/vit_20261207/compare_*`). |
 
