@@ -286,7 +286,10 @@ Refaire le tableau et les figures :
 
 ```bash
 .venv/bin/python colab/4_comparaisons/vcm_vit_compare.py
+.venv/bin/python colab/4_comparaisons/vcm_vit_paper_figures.py
 ```
+
+Le premier script refait `compare_equal_bitrate.csv` (tableau 7 de l'article) et les figures en français. Le second écrit les deux figures de l'article, en anglais, dans `paper_figures/` : `compare_ap_vs_bitrate.png` (figure 13) et `compare_ap_vs_energy.png` (figure 14). Le tableau 8 de l'article (cache de la RoI sur Xiph) vient de `xiph_cache/accuracy_tau8_R16.csv` et `xiph_cache/energy_tau8_R16_qp37.csv`.
 
 ## Limites connues du code
 
